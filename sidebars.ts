@@ -19,7 +19,11 @@ const sidebars: SidebarsConfig = {
       label: 'Reference',
       collapsed: false,
       items: [
-        'user/reference/downstreams',
+        {
+          type: 'doc',
+          id: 'user/reference/downstreams',
+          label: 'Providers',
+        },
         'user/reference/aliases',
         'user/reference/rules',
         'user/reference/plugins',

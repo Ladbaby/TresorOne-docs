@@ -74,7 +74,7 @@ const config: Config = {
             {label: 'Installation', to: 'docs/user/getting-started/installation'},
             {label: 'Connection Modes', to: 'docs/user/getting-started/connection-modes'},
             {label: 'Dashboard', to: 'docs/user/getting-started/dashboard'},
-            {label: 'Downstreams', to: 'docs/user/reference/downstreams'},
+            {label: 'Providers', to: 'docs/user/reference/downstreams'},
             {label: 'Aliases', to: 'docs/user/reference/aliases'},
             {label: 'Rules', to: 'docs/user/reference/rules'},
             {label: 'Plugins', to: 'docs/user/reference/plugins'},

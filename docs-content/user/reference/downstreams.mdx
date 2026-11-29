@@ -1,15 +1,15 @@
 ---
-title: Downstreams
+title: Providers
 description: Manage LLM provider endpoints
 ---
 
-# 🔌 Downstreams
+# 🔌 Providers
 
-A **downstream** is an LLM provider endpoint TresorOne calls on your behalf — OpenAI, Anthropic, Google Gemini, a self-hosted OpenAI-compatible gateway, etc. The Downstreams page is where you create, edit, and delete them.
+A **provider** is an LLM provider endpoint TresorOne calls on your behalf — OpenAI, Anthropic, Google Gemini, a self-hosted OpenAI-compatible gateway, etc. The Providers page is where you create, edit, and delete them.
 
 ## 📐 Responsive List Layout
 
-The Downstreams screen picks one of two layouts based on the window width.
+The Providers screen picks one of two layouts based on the window width.
 
 ### 🖥️ Wide — Master / Detail
 
@@ -55,17 +55,17 @@ A wrap of toggle chips for the four supported formats:
 
 Each chip has a vendor-logo avatar. Toggling a chip saves immediately.
 
-> **Tip:** Multi-format downstreams let the gateway auto-translate between protocols without any explicit rule.
+> **Tip:** Multi-format providers let the gateway auto-translate between protocols without any explicit rule.
 
 ### 🔑 API KEY
 
-A field with an eye icon. Tap the eye to reveal or hide the saved key. Typing a new value and pressing Enter saves the new key.
+A field with an eye icon. Tap the eye to reveal or hide the saved key. Type a new value and either press Enter or click away — the key saves when the field loses focus.
 
 A **Fetch Models** button is hosted here too — see the Fetch Models dialog below.
 
 ### 🌐 API HOST
 
-A field with a link icon, plus a copy-URL button next to it. The editor validates the URL scheme before saving.
+A field with a link icon, plus a copy-URL button next to it. It saves on Enter or when you click away, and the editor validates the URL scheme before saving.
 
 ### 🤖 MODELS
 
@@ -76,39 +76,9 @@ A header with the model count and a help icon, plus two action buttons:
 
 Beneath the actions, a responsive grid renders 1–4 columns depending on available width. Each model is a chip (icon + ID + remove button); swipe a chip to delete it.
 
-## 📋 Downstream Form (3 Tabs)
-
-The form opens when you create a new provider or edit an existing one. It has **three sections** with a Save/Cancel action row at the bottom.
-
-### Tab: General
-
-| Field | Required | Notes |
-|---|---|---|
-| 🏷️ Name | ✅ Yes | Min 2 characters. Display name. |
-| 🌐 Base URL | ✅ Yes | Must be a valid URL. Help tooltip explains what goes here (e.g. `https://api.openai.com`). |
-| 🔑 API Key | ◯ Optional | Obscured with visibility toggle. The existing key is hidden by the server. |
-
-### Tab: Models
-
-| Element | Description |
-|---|---|
-| `SectionHeader` | Title + optional subtitle |
-| 🏷️ Model `Chip` Wrap | Each chip shows the model icon + model ID + × remove button |
-| ➕ Add Model button | Reveals an inline text field + **Add** button |
-| 🔎 Fetch Models button | Calls **Fetch Models** and merges the results into the grid |
-
-### Tab: API
-
-A header + the same wrap of toggle chips for the four API formats, with vendor logos. Toggling chips commits when the provider is saved, or updates the form when creating new.
-
-### Action Row
-
-- ↩️ **Cancel** — pops the form
-- ✅ **Create / Save** — saves the provider
-
 ## 🔎 Fetch Models Dialog
 
-The Fetch Models window opens from both the **detail pane** and the form's **Models** tab.
+The Fetch Models window opens from the **detail pane**'s MODELS section.
 
 | Element | Description |
 |---|---|
@@ -120,13 +90,13 @@ The Fetch Models window opens from both the **detail pane** and the form's **Mod
 
 Each `+ Add` button adds just that one model. Models already on the provider show as **Added** so you don't accidentally add them twice.
 
-After every CRUD operation that introduces new model IDs (alias create/update, downstream create/update), the app refreshes the icon index so newly-referenced models get their logos on the next render.
+After every CRUD operation that introduces new model IDs (alias create/update, provider create/update), the app refreshes the icon index so newly-referenced models get their logos on the next render.
 
 ## 🖼️ Provider Logos
 
 Provider logos are fetched automatically. A new provider row shows a generic icon until you fetch models, at which point the icons refresh and the row switches to a vendor logo if one is recognized.
 
-## 🗑️ Deleting a Downstream
+## 🗑️ Deleting a Provider
 
 The delete button (top-right of the detail pane header) opens a confirmation dialog. On confirm, TresorOne sends the delete call and the gateway also removes:
 

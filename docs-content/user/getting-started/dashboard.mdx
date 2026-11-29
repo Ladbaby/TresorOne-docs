@@ -15,7 +15,7 @@ TresorOne ships three layouts in one widget tree, chosen at runtime by the scree
 |---|---|
 | **Desktop** | Persistent sidebar on the left with nav items + mode toggle footer, content on the right |
 | **Tablet** | Collapsible sidebar with hamburger toggle, app bar title + connection indicator |
-| **Mobile** | Bottom navigation bar (4 primary tabs: Downstreams, Aliases, Rules, Settings) + mode toggle popup in app bar |
+| **Mobile** | Bottom navigation bar (4 primary tabs: Providers, Aliases, Rules, Settings) + mode toggle popup in app bar |
 
 :::tip
 The boundaries are intentionally generous — TresorOne is a desktop-first client, so the **desktop** layout kicks in on tablets held in landscape mode, small laptops, and most external displays. Drag the window around to see the layout flip.
@@ -58,7 +58,7 @@ Two buttons in the sidebar footer — **Local** and **Remote** — with the acti
 
 | Item | Purpose |
 |---|---|
-| 🔌 Downstreams | Provider list + detail + form |
+| 🔌 Providers | Provider list + detail + form |
 | 🏷️ Aliases | Model routing rules |
 | 📏 Rules | Request transformation rules |
 | 📜 Logs | Live log stream + payload inspector |
@@ -69,7 +69,7 @@ Two buttons in the sidebar footer — **Local** and **Remote** — with the acti
 
 The mobile navigation bar collapses the desktop sidebar into 4 primary destinations:
 
-- **Downstreams** (with the same icon)
+- **Providers** (with the same icon)
 - **Aliases**
 - **Rules**
 - **Settings**
@@ -98,16 +98,16 @@ Mobile builds (Android / iOS) follow the platform's normal app-lifecycle rules �
 
 ## 🔍 Search & Filtering Tips
 
-- **Downstreams** — type in the search field to filter the provider list by name
+- **Providers** — type in the search field to filter the provider list by name
 - **Aliases** — drag a group header up or down to reorder; collapses on tap
 - **Rules** — toggle a switch inline to enable/disable without opening the form
-- **Logs** — the filter bar at the top matches against model, path, downstream, status, error, and other fields simultaneously
+- **Logs** — the filter bar at the top matches against model, path, provider, status, error, and other fields simultaneously
 
 ## 🚦 Next Steps
 
 Once you're comfortable in the shell, dive into one of the reference pages:
 
-- 🔌 [Downstreams](../reference/downstreams.mdx) — providers, models, API formats
+- 🔌 [Providers](../reference/downstreams.mdx) — providers, models, API formats
 - 🏷️ [Aliases](../reference/aliases.mdx) — model routing rules
 - 📏 [Rules](../reference/rules.mdx) — pipelines and plugins
 - 📺 [Logs](../reference/logs.mdx) — live traffic + payload inspection

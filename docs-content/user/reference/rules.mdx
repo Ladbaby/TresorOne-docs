@@ -20,7 +20,7 @@ A scrollable table with hover-highlighted rows:
 | **Name** | Rule display name |
 | **Path** | Pattern path (e.g. `*` for any path) |
 | **Model** | Optional model filter |
-| **Downstreams** | Comma-separated list of matched provider names |
+| **Providers** | Comma-separated list of matched provider names |
 | **Enabled** | Inline toggle + status dot |
 | **Actions** | Edit + Delete buttons |
 
@@ -58,11 +58,11 @@ The form scrolls vertically and is divided into five sections:
 
 A header + multi-select chips for the four input request formats (OpenAI / OpenAI Responses / Anthropic / Gemini) with vendor icons.
 
-### 🔌 Match Downstream Format
+### 🔌 Match Provider Format
 
 Same chip pattern, but matching the **provider's** declared format instead of the request's. Useful for rules like "when forwarding to an Anthropic provider, always X".
 
-### 🔗 Match Downstreams
+### 🔗 Match Providers
 
 A header + a chip-based multi-select for provider names. Multi-select; an empty selection means "any provider".
 
@@ -110,4 +110,4 @@ The delete button on each row opens a confirmation dialog. Confirming removes th
 
 - 🔌 [Plugins](plugins) — quick reference for plugin IDs and options
 - 📺 [Logs](logs) — watch rules in action by inspecting the live request stream
-- 🔌 [Downstreams](downstreams) — matchers reference the provider inventory
+- 🔌 [Providers](downstreams) — matchers reference the provider inventory

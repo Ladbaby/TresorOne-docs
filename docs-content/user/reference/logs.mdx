@@ -133,7 +133,7 @@ Two raw cards:
 | Card | Content |
 |---|---|
 | **Raw client request** | Content-type badge + truncated badge (amber) + copy button + pretty-printed or monospace body |
-| **Raw downstream response** | Same layout |
+| **Raw provider response** | Same layout |
 
 A **Back to Logs** button returns to the list. If the entry has aged out of the capture buffer, the Inspector renders a 404 with **No captured payload — capture is disabled or entry aged out of cache** and a **Retry** button.
 
@@ -173,4 +173,4 @@ Payload capture adds a small per-request memory cost and only stores the **origi
 
 - ⚙️ [Settings → Payload Capture](settings.mdx#-payload-capture) — toggle capture and other operational switches
 - 📏 [Rules](rules) — see [Plugins](plugins) referenced from the live stream
-- 🔌 [Downstreams](downstreams) — verify provider behaviour from each log row
+- 🔌 [Providers](downstreams) — verify provider behaviour from each log row
