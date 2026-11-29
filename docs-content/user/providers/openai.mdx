@@ -1,0 +1,59 @@
+---
+title: OpenAI (GPT)
+description: Connect a ChatGPT subscription or add OpenAI API models.
+---
+
+# OpenAI (GPT)
+
+[[official website]](https://platform.openai.com/)
+
+You can connect to GPT models via your ChatGPT subscription, or, via the pay-as-you-go API.
+They are charged separately, and normal users are likely to use the ChatGPT subscription way.
+
+## ChatGPT subscription
+
+Use a ChatGPT account with Codex access.
+
+> WARNING: Compatibility does not guarantee provider authorization or account safety. Use at your own risk.
+
+### 1. Install the provider
+
+The catalog carries this provider as **OpenAI ChatGPT subscription**. Installing it also
+installs the `codex` plugin, which reproduces the reference Codex client's request
+fingerprint — body shaping, correlation headers, and the version-pinned identity the
+backend expects.
+
+1. Open **Providers** and click <kbd>⟳ Fetch Providers</kbd>.
+2. Install **OpenAI ChatGPT subscription**. It asks for consent because it binds a plugin — a plugin is executable code, not just configuration.
+3. Keep the sign-in flow it configured. You do not need to edit the endpoint, the format, or the request path.
+
+### 2. Connect
+
+1. Open **Providers**, then select **ChatGPT subscription** in the provider list.
+2. Click **Connect** in the OAuth section. The device-login flow displays a verification URL and a code.
+3. Open the displayed URL in your browser, sign in to your ChatGPT account, and enter the displayed code. Complete any approval prompts.
+4. Return to TresorOne and wait for **Connected** below the Connect button.
+5. Under **Models**, click **Fetch Models**, then click **Add** beside each model you want. If discovery is unavailable, click **＋ Add Model** and enter an available Codex model ID.
+
+To disconnect, click **Disconnect** beside **Connect**, then confirm.
+
+:::info Why the plugin is required
+The Codex backend rejects requests that do not look like they came from the reference
+client — including a compressed body and a version-pinned identity. The `codex` plugin
+is where that shaping lives, so adding the provider by hand without it produces
+requests that fail authentication in ways that look like an account problem.
+:::
+
+## Pay-as-you-go API
+
+If you choose to pay-as-you-go instead of using ChatGPT subscription, follow the procedure below.
+
+1. In **Providers**, click <kbd>⟳ Fetch Providers</kbd> and install **OpenAI ChatGPT API**.
+2. Select it in the list, then under **Authentication** enter a key from [OpenAI API Keys](https://platform.openai.com/api-keys).
+3. Under **Models**, click <kbd>Fetch Models</kbd>, then <kbd>+ Add</kbd> beside each model you need.
+
+Done! Clients accessing your Tresor gateway can now use your configured GPT models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

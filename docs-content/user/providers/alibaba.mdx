@@ -1,0 +1,46 @@
+---
+title: Alibaba (Qwen)
+description: Add Alibaba Model Studio Qwen models with regional API credentials.
+---
+
+# Alibaba (Qwen)
+
+[[official website]](https://www.alibabacloud.com/help/en/model-studio/)
+
+Qwen models can be added via API key authentication through Alibaba Cloud Model Studio. Pay-as-you-go access supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install the entry for your region:
+
+| Entry | Endpoint |
+|---|---|
+| **Alibaba Qwen (Beijing)** | `https://dashscope.aliyuncs.com` |
+| **Alibaba Qwen (Hong Kong)** | `https://cn-hongkong.dashscope.aliyuncs.com` |
+| **Alibaba Qwen (Singapore)** | `https://dashscope-intl.aliyuncs.com` |
+| **Alibaba Qwen (US Virginia)** | `https://dashscope-us.aliyuncs.com` |
+
+Keys are **region-specific**: a key issued for one region does not work in another. Then select the provider and enter a key obtained using [Alibaba's API key guide](https://www.alibabacloud.com/help/en/model-studio/get-api-key).
+
+The recipe already sets the per-format request paths, so nothing under **Advanced Request** needs editing.
+
+Under **Models**, click <kbd>Fetch Models</kbd>. If discovery is unavailable, add exact Qwen model IDs from your region's Model Studio console manually.
+
+## Regions and plans
+
+Keys, endpoints, and model availability are region-specific. For another region, install that region's catalog entry (or change the **API Host**) and use a key issued in that region:
+
+| Region | API host |
+|---|---|
+| China, Beijing | `https://dashscope.aliyuncs.com` |
+| Singapore | `https://dashscope-intl.aliyuncs.com` |
+| US, Virginia | `https://dashscope-us.aliyuncs.com` |
+| China, Hong Kong | `https://cn-hongkong.dashscope.aliyuncs.com` |
+
+The per-format request paths remain the same for these shared hosts. Alibaba also publishes workspace-specific hosts, such as `https://YOUR-WORKSPACE-ID.ap-southeast-1.maas.aliyuncs.com` for Singapore; copy the host from your workspace's invocation instructions when required.
+
+**Alibaba Coding Plan does not support Responses.** For that plan, select only OpenAI and Anthropic and use its own documented endpoints and credentials instead of assuming the pay-as-you-go configuration applies.
+
+Done! Clients accessing your Tresor gateway can now use your configured Qwen models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

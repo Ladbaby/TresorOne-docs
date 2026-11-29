@@ -1,0 +1,24 @@
+---
+title: Moonshot (Kimi)
+description: Add Moonshot Kimi models using an API key.
+---
+
+# Moonshot (Kimi)
+
+[[official website]](https://platform.moonshot.cn/)
+
+Kimi models can be added via API key authentication.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install **Moonshot Kimi**. Then select it and enter a key from [Moonshot API Keys](https://platform.moonshot.cn/console/api-keys) under **Authentication**.
+
+The recipe already sets the API host and the Anthropic sub-path.
+
+Under **Models**, click <kbd>Fetch Models</kbd> and add the models you need. If discovery is unavailable, enter exact Kimi model IDs from the console manually.
+
+The endpoints above use the Moonshot China platform. Use credentials issued for that platform. Protocol compatibility does not guarantee identical behavior for every sampling parameter or deprecated function-calling field.
+
+Done! Clients accessing your Tresor gateway can now use your configured Kimi models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

@@ -1,0 +1,152 @@
+---
+title: OpenClaw
+description: Point OpenClaw at your Tresor gateway and route every model name to DeepSeek, MiniMax, llama.cpp, or any other configured provider.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# OpenClaw
+
+[OpenClaw](https://openclaw.ai) is an open-source personal AI assistant that can connect to popular chat tools like Feishu and WeChat, and can be extended through Skills.
+Although OpenClaw natively supports various providers, pointing it to Tresor gives you:
+- Centralized management of different models and providers. No need to re-configure OpenClaw when you switch LLM providers, just change the activated model in the alias group from TresorOne.
+- No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the OpenAI API (OpenClaw) to other API formats (e.g., Anthropic messages for Claude models).
+
+However, it also comes with drawbacks:
+- If you use alias to map model names in Tresor, it will lead to less precise control over model-specific configurations, like the reasoning effort and context length.
+
+This page shows how to wire OpenClaw to Tresor.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [OpenClaw](https://openclaw.ai) installed.
+
+<Tabs>
+<TabItem value="Linux/Mac" label="Linux / Mac">
+```bash
+curl -fsSL https://openclaw.ai/install.sh | bash
+```
+</TabItem>
+<TabItem value="Windows" label="Windows">
+```powershell
+iwr -useb https://openclaw.ai/install.ps1 | iex
+```
+</TabItem>
+</Tabs>
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `model-openclaw`
+        - Leave "Regex Pattern" unchecked.
+        - Select the Provider and Output Model IDs you added previously.
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into `apiKey` in the following section.
+
+## 2. Configure OpenClaw
+
+OpenClaw supports connecting to OpenAI-compatible endpoints.
+Modify the following fields:
+
+```json title="~/.openclaw/openclaw.json"
+{
+    ...
+    "models": {
+        "mode": "merge",
+        "providers": {
+            "Tresor": {
+                "baseUrl": "http://127.0.0.1:11510/v1",
+                "apiKey": "sk-proxy-123",
+                "api": "openai-completions",
+                "models": [
+                    {
+                        "id": "model-openclaw",
+                        "name": "model-openclaw",
+                        "api": "openai-completions",
+                        "reasoning": true,
+                        "input": [
+                            "text",
+                            "image"
+                        ],
+                        "cost": {
+                            "input": 0,
+                            "output": 0,
+                            "cacheRead": 0,
+                            "cacheWrite": 0
+                        },
+                        "contextWindow": 262144,
+                        "maxTokens": 32000
+                    }
+                ]
+            }
+        }
+    },
+    "agents": {
+        "defaults": {
+            "model": {
+                "primary": "Tresor/model-openclaw"
+            },
+            ...
+        }
+    }
+    ...
+}
+```
+
+:::note Local Mode endpoint
+In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that (plus `/v1`) as `baseUrl`. Remote Mode gateways keep the address you configured.
+:::
+
+## 3. Launch OpenClaw
+
+OpenClaw offers multiple interfaces for interacting with your assistant:
+
+<Tabs>
+<TabItem value="Web UI" label="Web UI">
+Open the Web UI and interact on the Chat page:
+```bash
+openclaw dashboard
+```
+</TabItem>
+<TabItem value="TUI" label="Terminal UI">
+Open the TUI in the terminal:
+```bash
+openclaw tui
+```
+</TabItem>
+<TabItem value="Chat" label="Terminal Chat">
+Chat with OpenClaw directly in the terminal:
+```bash
+openclaw terminal
+```
+</TabItem>
+</Tabs>
+
+OpenClaw will send the model name `model-openclaw` to Tresor, which will forward the request to the active provider for that alias.
+
+## 4. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+OpenClaw's *next* request will be routed to the new provider — no restart of either Tresor or OpenClaw is required. 🎉
+
+For example, flip `model-openclaw` from `deepseek-v4-pro` to `MiniMax-M3` with a single tap, and the assistant immediately starts using MiniMax on the following turn.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `401 Unauthorized` from Tresor | Proxy API keys are set but `apiKey` doesn't match | Set `apiKey` to one of the keys under **Settings → Authentication → API Keys**, or empty the list there |
+
+## 📚 See also
+
+- [OpenClaw Docs](https://docs.openclaw.ai/providers/litellm)
+- [DeepSeek guide for OpenClaw](https://api-docs.deepseek.com/quick_start/agent_integrations/openclaw)

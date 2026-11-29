@@ -1,0 +1,32 @@
+---
+title: Tencent (HY)
+description: Add Tencent HY models using TokenHub API credentials.
+---
+
+# Tencent (HY)
+
+[[official website]](https://cloud.tencent.com/document/product/1729/111008)
+
+Tencent HY models can be added via API key authentication. Older Hunyuan access is migrating to TokenHub. The setup below uses the explicitly documented TokenHub OpenAI Chat Completions endpoint; confirm your model's invocation details in TokenHub before configuring it.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install **Tencent HY**. Then select it and enter a key from **TokenHub API Key Management** under **Authentication**. Migrated models require replacement TokenHub credentials, not an old Hunyuan key.
+
+Under **Models**, click <kbd>Fetch Models</kbd>. If discovery is unavailable, manually add the exact model ID displayed under TokenHub **Online Inference** or on the model-detail page.
+
+## Responses and Anthropic compatibility
+
+The supplied compatibility report identifies `hy4-preview` as supporting OpenAI Chat Completions, Responses, and Anthropic Messages. However, it does not establish stable universal TokenHub URLs for the latter two formats. **Do not infer these URLs from the Chat endpoint.**
+
+If your model's current invocation page explicitly provides Responses or Anthropic endpoints:
+
+1. Enable only the additional formats documented for that model.
+2. Under **Advanced Request**, set each format's **Per-format URL** to the endpoint's origin/base and its request path to the documented path, so their concatenation equals the full documented URL.
+3. Confirm the required credential and test a request before relying on the new format.
+
+For an older model that still explicitly uses the legacy Hunyuan API, its Chat host is `https://api.hunyuan.cloud.tencent.com` with the `/v1/chat/completions` path. Use that only when the current model instructions still require it; migrated models should use TokenHub.
+
+Done! Clients accessing your Tresor gateway can now use your configured HY models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

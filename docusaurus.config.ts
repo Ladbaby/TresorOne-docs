@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'TresorOne',
-  tagline: 'A cross-platform client for managing your Tresor LLM gateway.',
+  tagline: 'Your personal LLM gateway — route every app to any model, and switch with one tap.',
   favicon: 'img/favicon.ico',
 
   // GitHub Pages via `docusaurus deploy`
@@ -73,7 +73,7 @@ const config: Config = {
             {label: 'Introduction', to: 'docs/user/getting-started/intro'},
             {label: 'Installation', to: 'docs/user/getting-started/installation'},
             {label: 'Connection Modes', to: 'docs/user/getting-started/connection-modes'},
-            {label: 'Dashboard', to: 'docs/user/getting-started/dashboard'},
+            {label: 'Dashboard', to: 'docs/user/reference/stats'},
             {label: 'Providers', to: 'docs/user/reference/downstreams'},
             {label: 'Aliases', to: 'docs/user/reference/aliases'},
             {label: 'Rules', to: 'docs/user/reference/rules'},
@@ -81,6 +81,26 @@ const config: Config = {
             {label: 'Logs', to: 'docs/user/reference/logs'},
             {label: 'Settings', to: 'docs/user/reference/settings'},
             {label: 'About', to: 'docs/user/reference/about'},
+          ],
+        },
+        {
+          title: 'Add LLMs',
+          items: [
+            {label: 'OpenAI (GPT)', to: 'docs/user/providers/openai'},
+            {label: 'Anthropic (Claude)', to: 'docs/user/providers/anthropic'},
+            {label: 'DeepSeek', to: 'docs/user/providers/deepseek'},
+            {label: 'Google (Gemini)', to: 'docs/user/providers/google'},
+            {label: 'Z.AI (GLM)', to: 'docs/user/providers/zai'},
+          ],
+        },
+        {
+          title: 'Configure LLM Apps',
+          items: [
+            {label: 'Claude Code', to: 'docs/user/llm-apps/claude-code'},
+            {label: 'Claude Desktop', to: 'docs/user/llm-apps/claude-desktop'},
+            {label: 'Codex', to: 'docs/user/llm-apps/codex'},
+            {label: 'OpenCode', to: 'docs/user/llm-apps/opencode'},
+            {label: 'OpenClaw', to: 'docs/user/llm-apps/openclaw'},
           ],
         },
         {

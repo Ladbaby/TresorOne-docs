@@ -1,0 +1,48 @@
+---
+title: OpenCode (Go / Zen)
+description: Connect OpenCode Go or OpenCode Zen through the provider catalog.
+---
+
+# OpenCode (Go / Zen)
+
+[[OpenCode Go]](https://opencode.ai/go) · [[OpenCode Zen]](https://opencode.ai/zen)
+
+OpenCode Go and OpenCode Zen are the LLM subscription and pay-as-you-go services provided by the OpenCode team. They are distinct from the OpenCode coding agent (the agent is a client; Go and Zen are server-side).
+
+Both reach Tresor through the **provider catalog**, because OpenCode's gateways expect request headers that Tresor does not send by default.
+
+## ⭐ Recommended: install from the catalog
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install **OpenCode Go** or **OpenCode Zen**.
+
+Installing asks for consent first, because the recipe binds a plugin — `opencode-go` — which is executable code, not just configuration. Accept it, then paste your API key into the provider panel that opens.
+
+That single step configures everything a manual setup would ask you to do by hand: the endpoint, the API formats, the Gemini sub-path, and the request-shaping plugin.
+
+### What the plugin does
+
+The `opencode-go` package reproduces what the OpenCode client sends, which the gateways require:
+
+- Synthesizes `x-opencode-session`, `x-opencode-session-id`, `x-opencode-request`, `x-opencode-client`, `x-opencode-project`, and the OpenCode `User-Agent`
+- Derives a **stable per-conversation session id** from the client's own session header, else the body's `prompt_cache_key`, else a hash of the first user message — so a conversation keeps its id across turns without you generating one
+- Strips foreign session headers the gateway rejects
+- For free-tier models on Zen, forces streaming, injects the `bash` / `read` tool stubs the free tier expects, and rewrites `/zen` to `/inference`
+- Renames the stub tools back on the response, so your client sees its own tool calls
+
+:::info You do not need to send a session header
+The plugin creates one. If your client already sends `x-opencode-session`, `session-id`, `x-session-id`, `session_id`, `x-session-affinity`, `x-conversation-id`, or `x-claude-code-session-id`, that value seeds the conversation identity instead.
+:::
+
+Plugin configuration lives on the provider's own plugin binding, and the recipe's defaults are fine for most users. The available keys are `user_agent`, `client`, `project`, `free_tier`, `session_ttl_ms`, and `gate_path_prefix`.
+
+## 🔧 Manual configuration
+
+Only needed if the catalog is unreachable or you run a private mirror. Both providers need the `opencode-go` plugin installed from [Tresor-plugins](https://github.com/Ladbaby/Tresor-plugins) — without it, the gateway rejects requests for missing `x-opencode-*` headers. Install the plugin from the **Plugins** section of the Rules tab, then bind it to the provider.
+
+For **OpenCode Zen**, prefer the catalog entry rather than configuring it by hand: Zen's base URL and free-tier path rewriting are what the `opencode-go` plugin is specifically written against, and the recipe already carries them.
+
+Done! Clients accessing your Tresor gateway can use OpenCode's models now.
+
+## 📚 Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

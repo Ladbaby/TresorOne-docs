@@ -1,0 +1,34 @@
+---
+title: Xiaomi (MiMo)
+description: Add Xiaomi MiMo models using an API key.
+---
+
+# Xiaomi (MiMo)
+
+[[official website]](https://platform.xiaomimimo.com/)
+
+MiMo models can be added via your [token plan subscription](https://platform.xiaomimimo.com/token-plan), or, via the [pay-as-you-go API](https://mimo.mi.com/docs/en-US/price/pay-as-you-go).
+They are charged separately, and normal users are likely to use the token plan subscription way.
+
+Pay-as-you-go API keys and Token Plan Subscription Keys are separate.
+
+> WARNING: As of 2026.10.31, the cache hit rate of Xiaomi MiMo is not stable, where some random requests will get abnormally low rate. The problem is likely caused by Xiaomi instead of Tresor.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install the entry for what you bought:
+
+| Entry | Endpoint |
+|---|---|
+| **Xiaomi MiMo API** | `https://api.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (China)** | `https://token-plan-cn.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (Singapore)** | `https://token-plan-sgp.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (Europe)** | `https://token-plan-ams.xiaomimimo.com` |
+
+Then select it and enter a key from [MiMo Open Platform](https://platform.xiaomimimo.com/). The recipe already sets the Anthropic sub-path.
+
+Under **Models**, click <kbd>Fetch Models</kbd> and add the models you need.
+
+Done! Clients accessing your Tresor gateway can now use your configured MiMo models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

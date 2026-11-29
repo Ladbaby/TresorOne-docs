@@ -1,0 +1,78 @@
+---
+title: Dashboard
+description: Token usage statistics, flow graph, and leaderboards
+---
+
+# 📊 Dashboard
+
+The **Dashboard** tab shows token usage over time, aggregated from the gateway's request log. Nothing is sent anywhere — every figure is derived from what the gateway logged.
+
+## 🗓️ Range Selector
+
+A row of chips at the top picks the window:
+
+| Chip | Window |
+|---|---|
+| **7D** | Last 7 days (default) |
+| **Today** | Since midnight |
+| **30D** | Last 30 days |
+| **1Y** | Last 365 days |
+| **Custom** | From/To date pickers + **Apply** |
+
+A refresh button in the app bar re-reads the statistics on demand; the page also refreshes periodically while it is open.
+
+## 🔭 Overview
+
+The Overview section has two presentations, switchable with a toggle:
+
+### 🌊 Token flow (default)
+
+A Sankey-style flow graph of how tokens moved through the gateway in the selected window: client IPs on the left, the gateway in the middle, and a right-hand side you can switch with a menu:
+
+| Option | Right-hand side |
+|---|---|
+| **All** (default) | The full routing chain: providers → models |
+| **Models** | Just the models (the provider hop collapses into the hub) |
+| **Providers** | Just the providers |
+
+Ribbon thickness is proportional to token share — "who is spending tokens, and on what" in one glance. Node tooltips carry the exact figures.
+
+### 🗃️ Cards
+
+Six summary cards:
+
+| Card | Content |
+|---|---|
+| **TOTAL TOKENS** | Input + output tokens in the window |
+| **CACHE HIT RATE** | Share of input tokens served from provider-side cache |
+| **REQUESTS** | Number of requests logged |
+| **TOP PROVIDER** | Provider with the most tokens |
+| **TOP MODEL** | Model with the most tokens |
+| **TOP IP** | Client IP with the most tokens |
+
+## 📈 Token Usage
+
+A time-series of token volume with two views:
+
+- 📊 **Bar chart** — tokens per day (or per hour for short windows)
+- 🟩 **Heatmap** — activity intensity per time bucket
+
+## 🏆 Top Models / Top Providers / Top IPs
+
+Three ranking sections, each with two presentations:
+
+- 🥇 **Leaderboard** — ranked bars for quick scanning
+- 📋 **Table** — full columns: total/input/output tokens, requests, distribution, and (where the data exists) decode speed and cache hit rate
+
+A **Sort** menu orders each section by **Total Tokens** or **Decode Speed**.
+
+:::warning Token counts need payload capture
+Usage statistics are recorded only when **Payload Capture** is enabled in [Settings](settings.mdx), because usage is parsed from the captured response body. With capture off, the Dashboard shows `N/A` for token counts and cache hit rate — that is the feature being off, not a broken dashboard. The cache card says "Payload capture off" so you are not left guessing.
+:::
+
+Usage history is kept for **12 months**; rows older than that are pruned at gateway startup.
+
+## 🔗 Related
+
+- ⚙️ [Settings → Payload Capture](settings.mdx) — the switch that feeds the token statistics
+- 📺 [Logs](logs.mdx) — the per-request view behind these aggregates

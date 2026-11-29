@@ -28,19 +28,9 @@ A scrollable table with hover-highlighted rows:
 
 Each rule becomes a card with all fields laid out vertically and Edit/Delete buttons in the footer.
 
-## 🔧 Available Plugins Reference
+## 🔌 Plugins Section
 
-Below the rules table is a **read-only reference** section listing every plugin the gateway makes available:
-
-| Column | Content |
-|---|---|
-| **ID** | Plugin identifier (used in pipelines) — e.g. `openai2anthropic`, `custom_header`, `fix_anthropic_images` |
-| **Description** | One-line summary of what the plugin does |
-| (icon) | A small extension icon on each card |
-
-The catalog includes format converters for all supported API formats, header injectors, image-fixers, and other middleware. Tap any row to see its default options (rendered inline).
-
-> **Tip:** See the dedicated [Plugins](plugins) page for a quick-reference landing that surfaces common plugin IDs without forcing you to open the Rules form first.
+Below the rules table lives the **Plugins** section: install plugin packages from a file or an HTTPS URL, enable/disable/delete installed versions, and browse the built-in plugin catalog. It has its own page — see [Plugins](plugins) for the full walkthrough, including the **Tresor managed plugins** danger zone.
 
 ## 📋 Rule Form
 
@@ -52,7 +42,7 @@ The form scrolls vertically and is divided into five sections:
 |---|---|---|
 | 🏷️ **Name** | ✅ Yes | Display name for the rule |
 | 🛣️ **Pattern Path** | ✅ Yes | URL pattern (default `*`); supports `*` glob semantics. Help tooltip shows examples. |
-| 🤖 **Pattern Model** | ◯ Optional | Optional model filter — leave empty to match any model |
+| 🤖 **Pattern Models** | ◯ Optional | Multi-select of model IDs (OR logic) — leave empty to match any model. Suggestions come from provider model IDs, alias input models, regex patterns, and announced names; each chip carries the model's icon. |
 
 ### 🎯 Match Format
 
@@ -75,8 +65,8 @@ A header + the **Pipeline editor**. This is where you chain **transformer plugin
 Each step card renders:
 
 - 🔢 **Numbered circle badge** — the step's 1-based position
-- 🛠️ **Plugin dropdown** — sourced from the gateway's plugin catalog
-- ✏️ **Options form** — automatically generated from the plugin's options. For example, `custom_header` shows key/value pairs; `fix_anthropic_images` shows a single toggle.
+- 🛠️ **Plugin dropdown** — sourced from the gateway's plugin catalog (installed, enabled plugins). API format converters are automatic and are not offered in this picker.
+- ✏️ **Options form** — automatically generated from the plugin's declared configuration schema. For example, `custom_header` shows key/value pairs; `fix_anthropic_images` shows a single toggle.
 - 🗑️ **Remove step button** — only present when the step is not the last one
 
 Empty state:

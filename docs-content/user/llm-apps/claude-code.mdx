@@ -1,0 +1,172 @@
+---
+title: Claude Code
+description: Point Claude Code CLI or VS Code extension at your Tresor gateway and route every Claude model name to DeepSeek, MiniMax, llama.cpp, or any other configured provider.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Claude Code
+
+[Claude Code](https://code.claude.com/docs/en/overview) is Anthropic's official CLI agent, which also has a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code).
+By pointing it at a running Tresor instance, you can keep the Anthropic client experience while **hot-switching** the underlying model between Anthropic, DeepSeek, MiniMax, a local `llama.cpp` server, or any other configured provider — all from TresorOne.
+
+No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the Anthropic API (Claude Code) to other API formats (e.g., gpt-5.5 using OpenAI Responses).
+
+This page shows how to wire Claude Code CLI or VS Code extension to Tresor.
+For Claude Code inside Claude Desktop, follow [Claude Desktop guide](/TresorOne-docs/docs/user/llm-apps/claude-desktop) instead.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [Claude Code CLI](https://docs.claude.com/en/docs/claude-code/overview) or [VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) installed.
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `claude-opus.*`
+        - Check "Regex Pattern"
+        - Select the Provider and Output Model IDs you added previously.
+    - Repeat the above add new alias group process to add `claude-sonnet.*` and `claude-haiku.*`
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into `ANTHROPIC_AUTH_TOKEN` in the following section.
+
+> If a not-announced name like `claude-opus-4-8` requests Tresor, the most precisely matched alias will still handle it (in this case, `claude-opus.*`). Optional announced names does not limit the capability of regex alias group's model name matching.
+
+## 2. Configure Claude Code
+
+<Tabs>
+  <TabItem value="cli" label="Claude Code CLI" default>
+    <Tabs>
+    <TabItem value="bash" label="Linux / macOS" default>
+        ```bash
+        export ANTHROPIC_BASE_URL="http://127.0.0.1:11510"
+        export ANTHROPIC_AUTH_TOKEN="sk-proxy-123"
+        export ANTHROPIC_MODEL="claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_OPUS_MODEL="claude-opus" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_HAIKU_MODEL="claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        export CLAUDE_CODE_SUBAGENT_MODEL="claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        ```
+    </TabItem>
+    <TabItem value="powershell" label="Windows (PowerShell)">
+        ```powershell
+        $env:ANTHROPIC_BASE_URL = "http://127.0.0.1:11510"
+        $env:ANTHROPIC_AUTH_TOKEN = "sk-proxy-123"
+        $env:ANTHROPIC_MODEL = "claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        $env:CLAUDE_CODE_SUBAGENT_MODEL = "claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        ```
+    </TabItem>
+    </Tabs>
+    :::tip Persist the variables
+    Drop the `export` lines into your shell profile (`~/.bashrc`, `~/.zshrc`, or `$PROFILE` on PowerShell) so every new shell inherits them. Claude Code only reads the variables at launch — restart the CLI after editing your profile.
+    :::
+
+    :::note Local Mode endpoint
+    In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that as `ANTHROPIC_BASE_URL`. Remote Mode gateways keep the address you configured.
+    :::
+  </TabItem>
+  <TabItem value="extension" label="VS Code extension">
+    In VS Code's setting page:
+
+    1. Enable "Claude Code: Disable Login Prompt"
+    2. Enable "Claude Code: Hide Onboarding"
+    3. In "Claude Code: Environment Variables", click "Edit in settings.json", and add the following lines:
+
+        ```json
+        "claudeCode.environmentVariables": [
+            {
+                "name": "ANTHROPIC_BASE_URL",
+                "value": "http://127.0.0.1:11510"
+            },
+            {
+                "name": "ANTHROPIC_AUTH_TOKEN",
+                "value": "sk-proxy-123"
+            },
+            {
+                "name": "ANTHROPIC_MODEL",
+                "value": "claude-sonnet"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+                "value": "claude-opus"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+                "value": "claude-sonnet"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+                "value": "claude-haiku"
+            },
+            {
+                "name": "CLAUDE_CODE_SUBAGENT_MODEL",
+                "value": "claude-haiku"
+            }
+        ],
+        ```
+
+    :::warning
+    For **remote connections**, if you set "ANTHROPIC_BASE_URL" to "http://127.0.0.1:11510", then Claude Code extension will try to connect port 11510 of remote server. In this case, you can either:
+    - Map your PC's port 11510 to remote server's port 11510 using SSH RemoteForward (`-R 11510:localhost:11510`).
+    - host a single Tresor instance on a public server, set its listening address to "0.0.0.0:11510" (Settings → Basic Configuration → Bind address), then set "ANTHROPIC_BASE_URL" to "http://YOUR_PUBLIC_SERVER_IP:11510". If you need encrypted connection to this remote Tresor instance instead, consider using Zerotier/Tailscale, or Nginx+certbot to enable HTTPS connections.
+    - install Tresor also on that remote server (two Tresor instances).
+    :::
+  </TabItem>
+</Tabs>
+
+## 3. Launch Claude Code
+
+<Tabs>
+  <TabItem value="cli" label="Claude Code CLI" default>
+
+    ```bash
+    cd /path/to/my-project
+    claude
+    ```
+  </TabItem>
+  <TabItem value="extension" label="VS Code extension">
+    Just restart VS Code and start using.
+  </TabItem>
+</Tabs>
+
+Claude Code will send the model name you set in `ANTHROPIC_MODEL` to Tresor, which will resolve it through the matching alias group and forward the request to the **active** provider for that alias.
+
+You can even switch the model in Claude Code to Opus, Sonnet, or Haiku via `/model` command: they will be matched by the regex wildcard alias `claude-opus.*`, `claude-sonnet.*`, and `claude-haiku.*`, and mapped to the model you specify in the Aliases tab.
+
+## 4. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+Claude Code's *next* request will be routed to the new provider — no restart of either Tresor or Claude Code is required. 🎉
+
+For example, flip `claude-sonnet` from `deepseek-flash` to `MiniMax-M2.7` with a single tap, and the agent immediately starts using MiniMax on the following turn.
+
+## 5. Using Web Search in Claude Code
+
+Tresor is fully API-compatible with the Anthropic Messages endpoint, so the **Web Search** tool works the same way it does with the official Anthropic API: when Claude Code's model decides a question needs fresh information, it invokes the Web Search tool and the search runs through the active provider.
+
+If the active provider is DeepSeek, the search and the summarising LLM call both go through DeepSeek, so each search may incur extra token cost (one extra LLM call to summarise the retrieved pages).
+
+If the active provider is a local `llama.cpp` server, Web Search is not available unless that backend exposes the tool itself.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `401 Unauthorized` from Tresor | Proxy API keys are set but `ANTHROPIC_AUTH_TOKEN` doesn't match | Set `ANTHROPIC_AUTH_TOKEN` to one of the keys under **Settings → Authentication → API Keys**, or empty the list there |
+| `404 model not found` from Tresor | Alias exists but the chosen provider isn't reachable | Open **Logs**, click the failing row, check the provider error. Confirm the provider's **API Host** and that the local `llama-server` is up |
+| Responses come back from the wrong model | An alias is missing or matched a different regex | In the **Aliases** tab, verify the active card for the input model; regex groups need the "Regex Pattern" checkbox checked |
+
+## 📚 See also
+
+- [DeepSeek guide for Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/)

@@ -19,6 +19,7 @@ Header card only, showing:
 - 🏷️ **Group name** (the input model ID)
 - 🟣 **Regex pill** — purple "regex" badge when the group is a regex match
 - 🔢 **Option count**
+- 🔀 **Routing picker** — per-group mode selector (see below)
 - ⚙️ **Option** text button (opens the form to add a new option to this group)
 - 🗑️ Delete button (removes the whole group)
 - ☰ Drag handle
@@ -41,7 +42,23 @@ When a group is a regex match, every incoming request whose model name matches t
 | ➕ Add Name button | Reveals an inline text field + **Add** button + **Cancel** button |
 | ⚠️ Validation | Error renders below the input row in red |
 
-Updates save automatically, and if the call fails the change rolls back with a snackbar.
+Updates save automatically, and if the call fails the change rolls back with a snackbar. Each announced name must match the group's regex pattern and must not collide with an existing provider model ID or another alias.
+
+## 🔀 Routing Modes
+
+Each group header carries a **Routing** picker with three modes:
+
+| Mode | Behaviour |
+|---|---|
+| **Default** | One option is active; tap an inactive option card to hot-switch |
+| **Load Balance** | Spread new conversations across the group's options |
+| **Fallback** | Start at the first option and move down the list when it fails |
+
+Both Load Balance and Fallback pin a conversation to its chosen option for about an hour (keyed on a session header or the conversation's initial content), so a single conversation does not bounce between backends mid-thread. Fallback advances on network failures and on HTTP 408 / 429 / 5xx, but never on a context-length overflow — sending an oversized prompt to a smaller provider would fail the same way.
+
+### ↕️ Option priority
+
+In **Load Balance** and **Fallback** modes, each option card shows a **Priority N** label with ↑ / ↓ buttons that reorder the group's options. Priority 1 is tried first (Fallback) or weighted first (Load Balance). In **Default** mode the arrows disappear — activation is by tapping a card instead.
 
 ## 🧱 Option Cards
 
@@ -60,10 +77,11 @@ Each option card represents one provider + output-model pair for the input model
 
 ### Actions
 
-- 👆 **Tap an inactive card** — activates the alias (deactivates its siblings in the same group)
-- ❌ **Tap the × button** on the active card — deletes the alias (opens a confirmation dialog); if it was the only option in the group, a sibling is auto-promoted to active
+- 👆 **Tap an inactive card** — in **Default** mode, activates the alias (deactivates its siblings in the same group)
+- ↕️ **↑ / ↓ buttons** — in Load Balance / Fallback modes, reorder the option's priority
+- ❌ **Tap the × button** on a card — deletes the alias (opens a confirmation dialog); if it was the only active option in a Default group, a sibling is auto-promoted to active
 
-> **Tip:** A group always has at most one active option. Promoting an option deactivates every other option in the same group so the next incoming request for that input model resolves to exactly one provider.
+> **Tip:** In Default mode a group always has at most one active option. Promoting an option deactivates every other option in the same group so the next incoming request for that input model resolves to exactly one provider.
 
 ## 📋 Alias Form (3 Modes)
 
@@ -72,6 +90,7 @@ The Alias form opens in three ways:
 ### Mode A — New Group
 
 - 🔤 Free text field for **Input Model ID** (the model name your apps send)
+- 🟣 **Regex Pattern** toggle — treat the input model ID as a regular expression matching whole model families (e.g. `claude-opus.*`; RE2 syntax)
 - 🏷️ **Provider dropdown**
 - 📦 **Output Model multi-select grid** (or free-text fallback if the selected provider has no known models)
 
@@ -86,6 +105,8 @@ The Alias form opens in three ways:
 - 🔒 **Input Model** pre-filled and read-only
 - 🏷️ **Provider dropdown**
 - 📦 **Output Model grid** (multi-select — adds a new option to an existing group)
+
+The group's regex flag and routing mode are owned by the gateway; new options inherit them, so the Regex Pattern toggle only appears when creating a brand-new group.
 
 ## 🎯 Output Model Field
 
@@ -124,7 +145,7 @@ Like the Providers page, alias cards show the provider's logo. New aliases defau
 
 - Switching the active option **takes effect immediately** — no restart, no client reload. The next incoming request for that input model resolves to the new provider.
 - Multiple groups can match the same input model (e.g. an exact match `claude-opus-4-8` and a regex `claude-.*`). The gateway resolves in priority order — exact first, then regex.
-- A group with no active option silently falls through to direct routing by the provider's known models, so you can leave groups in an "unwired" state without breaking traffic.
+- A Default-mode group with no active option silently falls through to direct routing by the provider's known models, so you can leave groups in an "unwired" state without breaking traffic.
 
 ## 🗑️ Deletion Behavior
 

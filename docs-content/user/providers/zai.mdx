@@ -1,0 +1,36 @@
+---
+title: Z.AI (GLM)
+description: Add Z.AI GLM models with general API or Coding Plan credentials.
+---
+
+# Z.AI (GLM)
+
+[[official website]](https://z.ai/)
+
+GLM models can be added via API key authentication. The general API and GLM Coding Plan use different endpoints. Start with the general API configuration below, or use the separate Coding Plan profile later on this page.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install **Z.AI GLM API**. Then select it and enter a key from the API Keys management page linked in [Z.AI's quick-start](https://docs.z.ai/guides/overview/quick-start).
+
+The recipe already sets the OpenAI request path that the general API requires.
+
+Under **Models**, click <kbd>Fetch Models</kbd>. If discovery is unavailable, manually add the exact GLM model IDs shown in your console.
+
+## GLM Coding Plan
+
+The Coding Plan is a **separate provider entry** — the catalog carries it as **Z.AI GLM Coding Plan**. Install it from <kbd>⟳ Fetch Providers</kbd> and use the credentials issued for your Coding Plan, not an unrelated general API key.
+
+It uses the same API host with different request paths, all supplied by the recipe:
+
+| Format | Per-format request path |
+|---|---|
+| OpenAI | `/api/coding/paas/v4/chat/completions` |
+| OpenAI Responses | `/api/v1/responses` |
+| Anthropic | `/api/anthropic/v1/messages` |
+
+Using the wrong endpoint can prevent use of Coding Plan quota; team credentials may also differ from ordinary Z.AI keys.
+
+Done! Clients accessing your Tresor gateway can now use your configured GLM models.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)

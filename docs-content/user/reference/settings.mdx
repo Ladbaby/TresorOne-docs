@@ -16,16 +16,24 @@ The mobile dashboard hides Settings in the bottom nav and exposes a **More** sec
 
 | Route | What it controls |
 |---|---|
-| `/settings/basic-configuration` | Outbound proxy, log level, payload capture, retry-on-empty |
+| `/settings/basic-configuration` | Listening address, outbound proxy, log level, payload capture, retry-on-empty |
 | `/settings/authentication` | Proxy API keys + admin password |
 | `/settings/theme` | Theme mode, pure-black, color palette, text size |
-| `/settings/application` | Haptic feedback, auto-launch, silent launch, default tab (desktop) |
+| `/settings/application` | Haptic feedback, auto-launch, silent launch, default tab |
+| `/settings/tresor-core` | Install, update, and manage the local daemon (Local Mode) |
 
-The remainder of this page documents all four sub-sections in order.
+The remainder of this page documents all five sub-sections in order.
 
 ---
 
 ## 🛠️ Basic Configuration
+
+### 🖧 Server — Bind Address
+
+The `host:port` the gateway listens on (e.g. `127.0.0.1:11510` or `[::1]:11510`). Saves on Enter or when you click away.
+
+- **Remote Mode** — editable. The new address takes effect only after the **remote daemon is restarted**; reconnect manually afterwards.
+- **Local Mode** — read-only. Managed local mode chooses an available loopback port on every launch, so editing the address would be overwritten at the next start.
 
 ### 🌐 Outbound Proxy
 
@@ -83,13 +91,13 @@ Leave the list empty to allow all traffic through without authentication.
 
 ### 🔑 Admin Password
 
-Two text fields (password + confirm, obscured) plus a **Change** button and an optional **Require password** checkbox:
+Two text fields (password + confirm, obscured) plus a **Change** button and a **Clear password** checkbox:
 
 | Action | Result |
 |---|---|
 | ✅ Change | The gateway starts using the new credential. TresorOne transparently re-authenticates on the next call. |
-| ❌ Uncheck "Require password" + Save | Disables admin authentication entirely. Anyone with network access to the gateway can manage it. |
-| ✅ Check + Save with a new password | Re-enables authentication with a fresh credential |
+| ✅ Check "Clear password (allow login without password)" | Disables admin authentication entirely. Anyone with network access to the gateway can manage it. |
+| 🆕 Change with a new password afterwards | Re-enables authentication with a fresh credential |
 
 :::caution
 Disable admin authentication only on isolated LANs. Any deployment reachable from the internet **must** keep a strong password set.
@@ -147,7 +155,30 @@ A toggle — when on, the next launch starts hidden in the system tray. A snackb
 
 ### 🪟 Default Tab
 
-A dropdown picker with options: **Providers**, **Aliases**, **Rules**, **Plugins** (desktop only), **Logs**, **Settings**, **About**. After a restart, the dashboard opens to the chosen tab.
+A dropdown picker with options: **Dashboard**, **Providers**, **Aliases**, **Rules**, **Logs**, **Settings**. After a restart, the dashboard opens to the chosen tab.
+
+---
+
+## 🧩 Tresor Core
+
+> **Note:** This page appears only where Local Mode is supported (Windows / macOS / Linux). It manages **TresorOne's local daemon only** — when you connect to a remote gateway in Remote Mode, nothing on this page affects that gateway.
+
+Tresor is the heart that powers TresorOne: in Local Mode, the Tresor core runs on this machine. This page installs and updates that binary.
+
+### 📋 Status card
+
+| Row | Content |
+|---|---|
+| **Installed** | The version currently installed locally, or "Not installed" |
+| **Latest** | The newest release available on GitHub |
+| ⬆️ Update hint | "A newer version is available." when the two differ |
+
+### 🔘 Actions
+
+- ☁️ **Check for Update** — asks GitHub for the latest release and refreshes the status card
+- 📥 **Install Tresor** / 🔄 **Re-install Tresor** — downloads and installs the binary. Re-install fetches the exact same version again; your local configuration is preserved
+
+Errors (download failures, checksum problems) render inline under the status card.
 
 ---
 
@@ -155,6 +186,7 @@ A dropdown picker with options: **Providers**, **Aliases**, **Rules**, **Plugins
 
 | Setting | Persisted Where |
 |---|---|
+| Bind address | The gateway (takes effect after a daemon restart) |
 | Outbound proxy mode | The gateway |
 | Log level | The gateway |
 | Payload capture | The gateway |
@@ -163,6 +195,7 @@ A dropdown picker with options: **Providers**, **Aliases**, **Rules**, **Plugins
 | Admin password | The gateway + your OS's secure storage (for resume) |
 | Theme mode / pure-black / palette / text size | The app |
 | Haptic feedback / auto-launch / silent-launch / default tab | The app (desktop) |
+| Local daemon binary | This machine (Tresor Core page) |
 
 :::tip
 Settings that touch the gateway are applied immediately. You don't need to keep editing any file by hand.

@@ -1,0 +1,80 @@
+---
+title: Claude for Microsoft 365
+description: Point Claude for Microsoft 365 at your Tresor gateway and route every Claude model name to DeepSeek, MiniMax, llama.cpp, or any other configured provider.
+---
+
+# Claude for Microsoft 365
+
+[Claude for Microsoft 365](https://marketplace.microsoft.com/en-us/product/office/wa200010725?tab=overview) is Anthropic's official addin for Word, Excel, PowerPoint, and Outlook. By pointing it at a running Tresor instance, you can keep the Anthropic client experience while **hot-switching** the underlying model between Anthropic, DeepSeek, MiniMax, a local `llama.cpp` server, or any other configured provider — all from TresorOne.
+
+No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the Anthropic API (Claude for Microsoft 365) to other API formats (e.g., gpt-5.5 using OpenAI Responses).
+
+This page shows how to wire Claude for Microsoft 365 to Tresor.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [Claude for Microsoft 365](https://marketplace.microsoft.com/en-us/product/office/wa200010725?tab=overview) installed.
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `claude-opus.*`
+        - Check "Regex Pattern"
+        - Select the Provider and Output Model IDs you added previously.
+    - Repeat the above add new alias group process to add `claude-sonnet.*` and `claude-haiku.*`
+    - Expand each regex group and click <kbd>+ Add Name</kbd>:
+        - For alias `claude-opus.*`: Add announced name `claude-opus`
+        - For alias `claude-sonnet.*`: Add announced name `claude-sonnet`
+        - For alias `claude-haiku.*`: Add announced name `claude-haiku`
+
+        > WARNING: Unlike [Claude Code's setup guide](/TresorOne-docs/docs/user/llm-apps/claude-code), announced names are **required** to allow Claude for Microsoft 365 to detect available models!
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into "Token" in the following section.
+
+> If a not-announced name like `claude-opus-4-8` requests Tresor, the most precisely matched alias will still handle it (in this case, `claude-opus.*`). Optional announced names does not limit the capability of regex alias group's model name matching.
+
+## 2. Configure Claude for Microsoft 365
+
+Launch one of the office apps (Word, Excel, PowerPoint, or Outlook), click <kbd>Cloud provider or gateway</kbd>
+
+![](image/2026-08-09-11-11-11.png)
+
+In Gateway section:
+
+|Field|Value|
+|---|---|
+|Gateway URL|http://127.0.0.1:11510
+|Token|One of your keys from **Settings → Authentication → API Keys** (e.g., `sk-proxy-123`)
+
+![](image/2026-08-09-11-13-36.png)
+
+Click <kbd>Continue</kbd>.
+It will test the connectivity of all models that starts with `claude-`, so make sure they are reachable.
+Once succeeded:
+
+![](image/2026-08-09-11-18-47.png)
+
+All other office apps will synchronize this setting, so you don't need to configure others one by one.
+
+:::note Local Mode endpoint
+In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that as the Gateway URL. Remote Mode gateways keep the address you configured.
+:::
+
+## 3. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+Claude for Microsoft 365's *next* request will be routed to the new provider — no restart of either Tresor or Claude for Microsoft 365 is required. 🎉
+
+For example, flip `claude-sonnet` from `deepseek-flash` to `MiniMax-M2.7` with a single tap, and the agent immediately starts using MiniMax on the following turn.
+
+## 📚 See also
+
+- [Claude Microsoft 365 Docs](https://claude.com/docs/office-agents/overview)

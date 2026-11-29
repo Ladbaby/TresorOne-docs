@@ -1,0 +1,106 @@
+---
+title: Codex
+description: Point Codex (CLI, ChatGPT desktop, VS Code extension) at your Tresor gateway and route through DeepSeek or any other Responses API-compatible provider.
+---
+
+# Codex
+
+[Codex](https://openai.com/codex) is OpenAI's AI coding assistant.
+It talks to models via the [OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview/).
+By pointing Codex at a running Tresor instance, you can keep the Codex client experience while **hot-switching** the underlying model between Anthropic, DeepSeek, MiniMax, a local `llama.cpp` server, or any other configured provider — all from TresorOne.
+
+All Codex clients — **Codex CLI**, the **ChatGPT desktop app**, and the **Codex IDE extension for VS Code** — share the same configuration file (`~/.codex/config.toml`). Configure it once, and the model is available in all three clients.
+
+No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the OpenAI Responses API (Codex) to other API formats (e.g., claude-opus-5 using the Anthropic API).
+
+This page shows how to wire Codex to Tresor.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [Codex CLI](https://openai.com/codex) installed (or ChatGPT desktop app / Codex VS Code extension).
+- Launch Codex at least once so that the `~/.codex` directory is created.
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `gpt-.*`
+            > You can alternatively add three different alias groups `gpt-.*sol`, `gpt-.*terra`, and `gpt-.*luna` to achieve more precise mapping control.
+        - Check "Regex Pattern"
+        - Select the Provider and Output Model IDs you added previously.
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into `experimental_bearer_token` in the following section.
+
+> If a not-announced name like `gpt-5.3` requests Tresor, the most precisely matched alias will still handle it (in this case, `gpt-.*`). Optional announced names does not limit the capability of regex alias group's model name matching.
+
+## 2. Configure Codex
+
+### (Optional) Login to Your OpenAI Account
+
+If you login before changing `config.toml`, you will be able to use remote control through the same account after changing `config.toml`.
+
+### Edit `config.toml`
+
+```toml title="~/.codex/config.toml"
+model_provider = "tresor"
+model = "gpt-5.6-sol"
+model_reasoning_effort = "high"
+
+[model_providers.tresor]
+name = "tresor"
+base_url = "http://127.0.0.1:11510/v1"
+experimental_bearer_token = "sk-proxy-123"
+wire_api = "responses"
+requires_openai_auth = true
+```
+
+:::note Local Mode endpoint
+In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that (plus `/v1`) as `base_url`. Remote Mode gateways keep the address you configured.
+:::
+
+## 3. Launch Codex
+
+Once configured, all three Codex clients read the same `~/.codex/config.toml` — no per-client configuration is needed:
+
+* **Codex CLI**: enter your project directory and run the `codex` command.
+
+  ```bash
+  cd /path/to/my-project
+  codex
+  ```
+
+* **ChatGPT desktop app**: shares the same configuration as Codex CLI; simply install the app and start using it.
+
+* **Codex IDE extension for VS Code**: shares the same configuration as Codex CLI; simply install the extension and start using it.
+
+Try to send a message.
+**If you see the request in TresorOne's Logs tab, the configuration is in effect.**
+
+### Session History After Switching Providers
+
+If your previous sessions seem to be missing after switching to Tresor, don't worry — nothing is deleted. Codex stores session history in separate groups by login method: sessions created with an official ChatGPT subscription and sessions created with a third-party API (such as Tresor) are kept apart, and only the group matching the current configuration is shown. Restoring the previous configuration brings the earlier sessions back, while the Tresor sessions become hidden in turn. Restart the ChatGPT client after switching for the change to take effect.
+
+## 4. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+Codex's *next* request will be routed to the new provider — no restart of either Tresor or Codex is required. 🎉
+
+For example, if you have multiple providers configured (DeepSeek, a local `llama.cpp` server, etc.), flip between them with a single tap from TresorOne, and the agent immediately starts using the new model on the following turn.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| `401 Unauthorized` from Tresor | Proxy API keys are set but `experimental_bearer_token` in `config.toml` doesn't match | Set `experimental_bearer_token` to one of the keys under **Settings → Authentication → API Keys**. |
+| `404 model not found` from Tresor | "model" in `~/.codex/config.toml` doesn't match any alias. | Verify "model" can match at least one alias. |
+
+## 📚 See also
+
+- [DeepSeek guide for Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/)

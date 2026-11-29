@@ -7,9 +7,39 @@ description: Reference for built-in transformer plugins
 
 A **plugin** is a piece of middleware that runs as a step in a rule's pipeline. Plugins can transform the outgoing request, transform the incoming response, or both — they're how the gateway handles format conversion, header injection, and content fixes without forcing you to write a line of code.
 
-This page is a **quick-reference landing**. The canonical authoring docs live under [Rules](rules), where you compose plugins into pipelines. The full plugin catalog also appears in the **Available Plugins** section of the Rules page (read-only).
+The **Plugins** section lives at the bottom of the **Rules** tab. It is where you install plugin packages, manage installed versions, and browse the built-in catalog. Write your own plugins to modify requests, responses, headers, and streaming events, or explore [Ladbaby/Tresor-plugins](https://github.com/Ladbaby/Tresor-plugins) for installable examples and inspiration. API format conversion is automatic and built in.
 
-## 🗂️ Categories
+## 📦 Installing a Plugin Package
+
+The installer card offers two sources:
+
+| Source | What to provide |
+|---|---|
+| **From file** | A versioned JSON bundle (max 8 MiB) — choose it with the file picker. Not a repository ZIP, not a raw JavaScript file. |
+| **From URL** | An HTTPS URL to a JSON bundle from [plugin releases](https://github.com/Ladbaby/Tresor-plugins/releases). |
+
+Before installing, a consent dialog asks *"Install trusted plugin?"* — installation immediately enables that version (other versions of the same ID are disabled), and a digest alone does not prove publisher trust. **Install only code you trust.**
+
+## 🗂️ Managing Installed Versions
+
+The plugin table lists every user-installed package:
+
+| Column | Content |
+|---|---|
+| **Plugin** | ID + version |
+| **Description** | One-line summary |
+| **Enabled** | Toggle switch — enable or disable that version |
+| **Actions** | Delete button (confirmation dialog) |
+
+**No restart is needed:** hot-reloaded versions affect future requests while in-flight requests keep their pinned package.
+
+## ⚠️ Tresor Managed Plugins
+
+A provider recipe can install a plugin that *belongs to that provider* — it shapes requests for that endpoint, and it is not something you pick in a rule pipeline. Those packages are hidden under a collapsed **Tresor managed plugins (n)** section, so the ordinary plugin list stays a list of your own plugins. Each row is labelled `via <provider>`.
+
+The section is labeled as a **danger zone**: disabling or deleting a managed plugin breaks the provider that installed it. Removing the provider removes its managed plugins.
+
+## 🧩 Built-in Plugin Reference
 
 Plugins fall into a handful of rough categories:
 
@@ -61,7 +91,7 @@ If you don't see a plugin you're expecting:
 
 1. ✅ Confirm the gateway is connected (the green dot in the sidebar header)
 2. 🔄 Click the refresh button on the Rules page
-3. 📦 Check the gateway's plugin directory if it's a third-party plugin
+3. 📦 Confirm the package is installed **and enabled** in the Plugins section
 
 ## ✏️ Authoring
 

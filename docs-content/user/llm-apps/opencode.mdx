@@ -1,0 +1,97 @@
+---
+title: OpenCode
+description: Point OpenCode at your Tresor gateway and route every model name to DeepSeek, MiniMax, llama.cpp, or any other configured provider.
+---
+
+# OpenCode
+
+[OpenCode](https://opencode.ai) is an open-source AI coding assistant available in terminal, web, and other forms.
+Although OpenCode natively supports a wide range of providers, pointing it to Tresor gives you:
+- Centralized management of different models and providers. No need to re-configure OpenCode when you switch LLM providers, just change the activated model in the alias group from TresorOne.
+- No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the OpenAI API (OpenCode) to other API formats (e.g., Anthropic messages for Claude models).
+
+However, it also comes with drawbacks:
+- If you use alias to map model names in Tresor, it will lead to less precise control over model-specific configurations, like the reasoning effort and context length.
+
+This page shows how to wire OpenCode to Tresor.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [OpenCode](https://opencode.ai/download) installed.
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `model-opencode`
+        - Leave "Regex Pattern" unchecked.
+        - Select the Provider and Output Model IDs you added previously.
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into `apiKey` in the following section.
+
+## 2. Configure OpenCode
+
+OpenCode supports connecting to OpenAI-compatible endpoints. Point it at your Tresor instance:
+
+```json title="~/.config/opencode/opencode.json"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "Tresor": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Tresor (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11510/v1",
+        "apiKey": "sk-proxy-123"
+      },
+      "models": {
+        "model-opencode": {
+          "name": "model-opencode (local)",
+          "limit": {
+            "context": 262144,
+            "output": 32000
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+:::note Local Mode endpoint
+In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that (plus `/v1`) as `baseURL`. Remote Mode gateways keep the address you configured.
+:::
+
+## 3. Launch OpenCode
+
+```bash
+cd /path/to/my-project
+opencode
+```
+
+OpenCode will send the model name `model-opencode` to Tresor, which will forward the request to the active provider for that alias.
+
+## 4. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+OpenCode's *next* request will be routed to the new provider — no restart of either Tresor or OpenCode is required. 🎉
+
+For example, flip `model-opencode` from `deepseek-v4-pro` to `MiniMax-M3` with a single tap, and the agent immediately starts using MiniMax on the following turn.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `401 Unauthorized` from Tresor | Proxy API keys are set but `apiKey` doesn't match | Set `apiKey` to one of the keys under **Settings → Authentication → API Keys**, or empty the list there |
+
+## 📚 See also
+
+- [OpenCode Docs](https://opencode.ai/docs/providers/#llamacpp)
+- [DeepSeek guide for OpenCode](https://api-docs.deepseek.com/quick_start/agent_integrations/opencode)

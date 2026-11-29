@@ -166,7 +166,7 @@ Payload inspection is **opt-in**. To enable it:
 The setting is saved on the gateway. With it off, the Inspector shows a "no captured payload" page for every entry; with it on, the most recent requests are inspectable.
 
 :::info
-Payload capture adds a small per-request memory cost and only stores the **original** request — before any plugin runs. This is intentional, so the inspector shows what clients actually sent, not the post-pipeline output.
+Payload capture keeps the most recent **100** request/response bodies in memory (each direction capped at **16 MiB**), and adds a small per-request memory cost. It only stores the **original** request — before any plugin runs. This is intentional, so the inspector shows what clients actually sent, not the post-pipeline output. Capture also feeds the [Dashboard](stats.mdx) token statistics.
 :::
 
 ## 🔗 Related

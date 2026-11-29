@@ -1,0 +1,104 @@
+---
+title: Claude Desktop (Cowork)
+description: Point Claude Desktop (Cowork) at your Tresor gateway and route every Claude model name to DeepSeek, MiniMax, llama.cpp, or any other configured provider.
+---
+
+# Claude Desktop (Cowork)
+
+[Claude Desktop](https://claude.com/download) is Anthropic's official desktop app containing both Claude Cowork and Claude Code (CLI agent). By pointing it at a running Tresor instance, you can keep the Anthropic client experience while **hot-switching** the underlying model between Anthropic, DeepSeek, MiniMax, a local `llama.cpp` server, or any other configured provider — all from TresorOne.
+
+No need to worry about the different API format underlying model is using, Tresor will **auto-translate** between the Anthropic API (Claude Desktop) to other API formats (e.g., gpt-5.5 using OpenAI Responses).
+
+This page shows how to wire Claude Desktop to Tresor.
+
+## ✅ Prerequisites
+
+- TresorOne installed and connected to a Tresor gateway, following the [installation guide](/TresorOne-docs/docs/user/getting-started/installation).
+- [Claude app](https://claude.com/download) installed.
+
+## 1. Configure Tresor in TresorOne
+
+1. In the **Providers** tab
+
+    - Click <kbd>⟳ Fetch Providers</kbd> and install the provider you are about to use. Then paste its API key.
+    - If the provider is not in the catalog, click <kbd>+ Add Provider</kbd> and fill the fields in by hand.
+2. In the **Aliases** tab
+
+    - Create a new alias group
+        - Input Model ID: `claude-opus.*`
+        - Check "Regex Pattern"
+        - Select the Provider and Output Model IDs you added previously.
+    - Repeat the above add new alias group process to add `claude-sonnet.*` and `claude-haiku.*`
+    - Expand each regex group and click <kbd>+ Add Name</kbd>:
+        - For alias `claude-opus.*`: Add announced name `claude-opus`
+        - For alias `claude-sonnet.*`: Add announced name `claude-sonnet`
+        - For alias `claude-haiku.*`: Add announced name `claude-haiku`
+
+        > WARNING: Unlike [Claude Code's setup guide](/TresorOne-docs/docs/user/llm-apps/claude-code), announced names are **required** to allow Claude Desktop to detect available models!
+3. In the **Settings** tab
+
+    - Open **Authentication** and click <kbd>+ Add API Key</kbd> (e.g, `sk-proxy-123`). Copy it, and we are about to fill it into "Gateway API key" in the following section.
+
+> If a not-announced name like `claude-opus-4-8` requests Tresor, the most precisely matched alias will still handle it (in this case, `claude-opus.*`). Optional announced names does not limit the capability of regex alias group's model name matching.
+
+## 2. Configure Claude Desktop
+
+### Step 1: Enable Developer Mode
+
+Launch Claude Desktop — you do not need to sign in.
+Open <kbd>Help</kbd> > <kbd>Troubleshooting</kbd> > <kbd>Enable Developer Mode</kbd>.
+This adds a <kbd>Developer</kbd> menu to your menu bar.
+
+![](image/2026-08-08-23-00-21.png)
+
+### Step 2: Open Configure Third-Party Inference
+
+Click <kbd>Developer</kbd> > <kbd>Configure Third-Party Inference…</kbd> in the menu bar
+
+![](image/2026-08-08-23-04-29.png)
+
+### Step 3: Enter Gateway Credentials
+
+Set the connection to **Gateway** and enter your Tresor credentials:
+
+|Field|	Value|
+|---|---|
+|Gateway base URL|http://127.0.0.1:11510
+|Gateway API key|One of your keys from **Settings → Authentication → API Keys** (e.g., `sk-proxy-123`)
+|Gateway auth scheme|	bearer
+
+![](image/2026-08-08-23-11-01.png)
+
+Click Apply locally to save your settings.
+
+:::note Local Mode endpoint
+In Local Mode, TresorOne picks an available loopback port on every launch. Check the connected endpoint in the title bar / connection indicator and use that as the Gateway base URL. Remote Mode gateways keep the address you configured.
+:::
+
+## 3. Launch Claude Desktop
+
+Fully quit Claude Desktop and reopen it.
+On the start screen, choose Continue with Gateway (shown as “Local configuration”).
+No Anthropic account is needed.
+
+The model picker will now display the models available through your Tresor connection (`claude-opus`, `claude-sonnet`, and `claude-haiku`).
+
+## 4. Hot-switch from TresorOne
+
+Open TresorOne, go to the **Aliases** tab, and tap any sibling option card to make it active.
+Claude Desktop's *next* request will be routed to the new provider — no restart of either Tresor or Claude Desktop is required. 🎉
+
+For example, flip `claude-sonnet` from `deepseek-flash` to `MiniMax-M2.7` with a single tap, and the agent immediately starts using MiniMax on the following turn.
+
+## 5. Using Web Search in Claude Desktop
+
+Tresor is fully API-compatible with the Anthropic Messages endpoint, so the **Web Search** tool works the same way it does with the official Anthropic API: when Claude Desktop's model decides a question needs fresh information, it invokes the Web Search tool and the search runs through the active provider.
+
+If the active provider is DeepSeek, the search and the summarising LLM call both go through DeepSeek, so each search may incur extra token cost (one extra LLM call to summarise the retrieved pages).
+
+If the active provider is a local `llama.cpp` server, Web Search is not available unless that backend exposes the tool itself.
+
+## 📚 See also
+
+- [openrouter guide for Claude Desktop](https://openrouter.ai/docs/cookbook/coding-agents/claude-desktop-integration): Some images in this tutorial are taken from openrouter.
+- [LiteLLM guide for Claude Desktop](https://docs.litellm.ai/docs/tutorials/claude_desktop_cowork)

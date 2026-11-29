@@ -5,7 +5,11 @@ description: Manage LLM provider endpoints
 
 # 🔌 Providers
 
-A **provider** is an LLM provider endpoint TresorOne calls on your behalf — OpenAI, Anthropic, Google Gemini, a self-hosted OpenAI-compatible gateway, etc. The Providers page is where you create, edit, and delete them.
+A **provider** is one account with one vendor: its endpoint, its API formats, its credentials, and the models it serves — OpenAI, Anthropic, Google Gemini, a self-hosted OpenAI-compatible gateway, etc. The Providers page is where you create, edit, and delete them.
+
+:::info Naming
+The gateway's API and config file still call this concept a "downstream". TresorOne shows **Providers** everywhere; they are the same thing.
+:::
 
 ## 📐 Responsive List Layout
 
@@ -15,7 +19,7 @@ The Providers screen picks one of two layouts based on the window width.
 
 | Pane | Contents |
 |---|---|
-| **Left (master)** | Search field, scrollable list of providers, sticky "Add Provider" button at the bottom |
+| **Left (master)** | Search field, scrollable list of providers, sticky "Add Provider" and "Fetch Providers" buttons at the bottom |
 | **Right (detail)** | Selected provider's full detail (inline-editable) |
 
 When nothing is selected the right pane shows an empty-state card prompting you to select a provider.
@@ -30,19 +34,52 @@ Each row in the master list shows:
 
 - 🟢 **The provider's logo** — fetched automatically
 - 🏷️ **Provider name** (with overflow ellipsis on long names)
+- 💰 **Balance chip** — the provider's remaining allowance (e.g. `¥12.4`), when it reports one; dimmed when the reading is stale
 - ✅ **An ON/OFF pill** — green ON or grey OFF, indicating whether the provider is enabled
 
 A search field at the top filters by name as you type; the empty state appears when no providers match.
 
+## ➕ Two Ways to Add a Provider
+
+There are two ways to add a provider, and they are not equal.
+
+### ⟳ Fetch Providers — the recommended way
+
+Click <kbd>⟳ Fetch Providers</kbd> at the bottom of the provider list to open the **Provider Catalog**: an online index of ready-made provider definitions ("recipes") published at [Ladbaby/Tresor-providers](https://github.com/Ladbaby/Tresor-providers).
+
+The catalog is searchable and grouped by operator. Providers sold at several endpoints (e.g. Alibaba's regional hosts, Xiaomi's token-plan regions) show a **region picker** on the row.
+
+Pick a provider and click **Install**. The gateway then does in one step:
+
+1. Creates the provider with the recipe's endpoint, API formats, per-format URLs and paths, and starting model list
+2. Installs and enables any plugin package the provider needs to shape its requests
+3. Creates any alias the recipe declares
+4. Opens the new provider so you can paste your key
+
+**Plugin consent:** a recipe that binds a plugin asks first — *"Install plugin code?"* — because a plugin is executable code, not just configuration. Choose **Install with plugins** or **Install without plugins**; declining still creates the provider, but its plugin bindings are skipped and reported afterwards. Some providers (ChatGPT subscription, OpenCode Go/Zen) do not work without their plugin.
+
+:::info Provider recipes are data, not secrets
+A recipe never contains a credential — the gateway rejects a profile that carries one. Your key is supplied after install (pasted into the provider) and survives a recipe update.
+:::
+
+### ＋ Add Provider — for what the catalog does not cover
+
+Click <kbd>＋ Add Provider</kbd> to create an empty provider and fill it in by hand. Use this for a private or local endpoint (llama.cpp, vLLM, an internal gateway), a provider the catalog has not added yet, or when you already have the exact field values from the vendor's documentation.
+
 ## ✏️ Inline-Editable Detail Pane
 
-The detail pane is **fully inline-editable** — every field saves as soon as you finish editing it. From top to bottom the pane shows:
+The detail pane is **fully inline-editable** — every field saves as soon as you finish editing it, so there is no Save button. From top to bottom the pane shows:
 
 ### Header
 
 - 📷 The provider's logo
-- ✏️ An inline text field for the **name** — saves when you press Enter or move focus away
+- ✏️ An inline text field for the **name** — saves when you press Enter or move focus away. Also drives the provider's icon when the provider did not come from a recipe
+- 🔘 **ON/OFF toggle** — disables the provider entirely; it and its models behave *as if deleted*, without losing configuration
 - 🗑️ Delete button — opens a confirmation dialog
+
+### 💰 ALLOWANCE
+
+Shown when the provider reports an allowance reading (see **Allowance & Balance** below): the account balance, usage-window meters (which turn amber near their limit), and a **Console** link that opens the vendor's account page. A provider that reports nothing shows no section at all — silence, not an error.
 
 ### 🔌 API FORMATS
 
@@ -55,17 +92,29 @@ A wrap of toggle chips for the four supported formats:
 
 Each chip has a vendor-logo avatar. Toggling a chip saves immediately.
 
-> **Tip:** Multi-format providers let the gateway auto-translate between protocols without any explicit rule.
+> **Tip:** Declaring the right formats is what enables the gateway's automatic conversion between protocols — no explicit rule needed.
 
-### 🔑 API KEY
+### 🔐 AUTHENTICATION
 
-A field with an eye icon. Tap the eye to reveal or hide the saved key. Type a new value and either press Enter or click away — the key saves when the field loses focus.
+A segmented control picks **API key** or **OAuth**:
 
-A **Fetch Models** button is hosted here too — see the Fetch Models dialog below.
+- **API Key** — a field with an eye icon. Tap the eye to reveal or hide the saved key. Type a new value and either press Enter or click away — the key saves when the field loses focus.
+- **OAuth** — a **Connect** button instead of a key field. Device-code providers (e.g. ChatGPT subscription) display a verification URL and a code to enter in your browser; authorization-code providers (e.g. Grok subscription) open the vendor's consent page. Either way the token is stored in the gateway's database, never in the YAML config, and the status line reports **Connected** once the login lands. **Disconnect** removes the token and falls back to API-key auth. An **Advanced OAuth** block exposes the flow's recipe fields (Flow, Discovery URL, Client ID, Scopes, …) for private or self-hosted OAuth setups.
 
 ### 🌐 API HOST
 
 A field with a link icon, plus a copy-URL button next to it. It saves on Enter or when you click away, and the editor validates the URL scheme before saving.
+
+### 🛠️ ADVANCED REQUEST
+
+A collapsible block for the fields most providers never need:
+
+- **Custom headers** — extra key/value headers sent on every request to this provider
+- **Per-format URLs** — override the base URL for one format (DeepSeek serves Anthropic at `https://api.deepseek.com/anthropic`)
+- **Per-format request paths** — replace the client's own path for one format at a fixed destination (ChatGPT Codex serves Responses at `/responses`, not `/v1/responses`)
+- **Balance endpoint** — see below
+
+Leave the URL/path fields blank for providers that follow the standard layout; recipes fill them in for the vendors that don't.
 
 ### 🤖 MODELS
 
@@ -75,6 +124,30 @@ A header with the model count and a help icon, plus two action buttons:
 - ➕ **Add Model** — reveals an inline input row with **Add** button
 
 Beneath the actions, a responsive grid renders 1–4 columns depending on available width. Each model is a chip (icon + ID + remove button); swipe a chip to delete it.
+
+**Alias-group nudge:** when the model you add is also served by another provider, TresorOne offers to create (or extend) an **alias group** for that name so you can hot-switch between the providers. Accepting is one tap; declining changes nothing.
+
+## 💰 Allowance & Balance
+
+Some vendors expose an account-balance or usage-quota endpoint. TresorOne can read it and show the figure next to the provider — no more guessing how much credit is left.
+
+### Declaring the endpoint
+
+Inside **Advanced Request**, the **Balance endpoint** field takes a path on the provider's own host, e.g. `/user/balance`. When you finish editing:
+
+1. TresorOne asks the gateway to **discover** a balance at that endpoint (using the provider's saved key).
+2. If exactly one clear figure is found, it is adopted automatically — the declaration is saved and the balance appears immediately.
+3. If several figures are plausible, a row of choices appears (*"Which of these is the balance?"*) labelled with what each would show; tap the right one.
+4. If nothing is found, a quiet note says so — nothing is saved.
+
+Clearing the field removes the declaration, and the provider stops reporting a balance.
+
+### Where readings show up
+
+- **Provider row** — a small balance chip (only for providers that report a balance)
+- **ALLOWANCE section** — balance text, usage-window meters, and a **Console** link to the vendor's account page
+
+Readings refresh when you open the Providers tab, every few minutes while it stays open, and immediately after you save a new API key or balance endpoint. A failed read keeps the last figure (dimmed as stale) rather than blanking the row.
 
 ## 🔎 Fetch Models Dialog
 
@@ -104,3 +177,9 @@ The delete button (top-right of the detail pane header) opens a confirmation dia
 - 💥 Any aliases that pointed at it
 
 A snackbar confirms the deletion and the row disappears from the master list.
+
+## 🔗 Related
+
+- 🏷️ [Aliases](aliases) — hot-switch between providers serving the same model name
+- ⚙️ [Settings](settings) — outbound proxy affects how every provider request is routed
+- 📚 Add LLMs — per-vendor walkthroughs starting with [DeepSeek](/TresorOne-docs/docs/user/providers/deepseek)

@@ -1,0 +1,35 @@
+---
+title: Google (Gemini)
+description: Add Google Gemini models using an AI Studio API key.
+---
+
+# Google (Gemini)
+
+[[official website]](https://aistudio.google.com/)
+
+Gemini models can be added via API key authentication. This is the Gemini Developer API, not a Gemini subscription or a regional Vertex AI deployment.
+
+In the **Providers** tab, click <kbd>⟳ Fetch Providers</kbd> and install **Google Gemini API**. Then select it and enter a key from [Google AI Studio](https://aistudio.google.com/app/apikey) under **Authentication**.
+
+Under **Models**, click <kbd>Fetch Models</kbd> and add the models you need. If discovery is unavailable, enter model IDs from AI Studio manually.
+
+## Optional OpenAI compatibility
+
+Google also supports OpenAI Chat Completions in a separate namespace. To enable it alongside Gemini:
+
+- Select **OpenAI** under **API Formats**.
+- Expand **Advanced Request** and set the OpenAI entry under **Per-format URLs** to `https://generativelanguage.googleapis.com`.
+- Set its per-format request path to `/v1beta/openai/chat/completions`.
+
+Do not select **OpenAI Responses** or **Anthropic**: the supplied compatibility report does not document these endpoints for the Gemini Developer API. Google's Interactions API is distinct from Tresor's native Gemini `generateContent` integration.
+
+Done! Clients accessing your Tresor gateway can now use your configured Gemini models.
+
+## Gemini subscription access: not planned
+
+Google AI Pro/Ultra subscription quotas are separate from public Gemini API usage.
+Due to [restrictions from Google](https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/tos-privacy.md), they explicitly restrict third-party access through that authentication path and warn of possible account suspension or termination.
+
+## Next step
+
+- [Configure your LLM Apps](/TresorOne-docs/docs/user/llm-apps/claude-code)
