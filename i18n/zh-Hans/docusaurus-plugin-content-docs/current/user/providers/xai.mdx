@@ -1,0 +1,64 @@
+---
+title: xAI (Grok)
+description: 连接 Grok 订阅或添加 xAI API 模型。
+---
+
+# xAI (Grok)
+
+[[官方网站]](https://console.x.ai/)
+
+你可以通过 Grok 订阅连接 Grok 模型，也可以通过 API 密钥连接。
+两者分开计费，普通用户大概率使用的是 Grok 订阅。
+
+## Grok 订阅
+
+需要使用符合下文 OAuth 流程条件的 Grok 账号。付费订阅本身并不代表可以使用所有模型或 API。此集成仅通过离线测试数据验证，未在真实订阅上测试；兼容性并不保证供应商授权或账号安全。
+
+### 1. 安装供应商
+
+目录中该供应商名为 **xAI Grok subscription**，下文的 OAuth 配置已由模板填好。
+
+1. 打开 **供应商**，点击 <kbd>⟳ Fetch Providers</kbd>。
+2. 安装 **xAI Grok subscription**。不需要插件，因此不会出现额外的确认步骤。
+3. 选择该供应商，确认 OAuth 字段与下表一致。它们应该已经一致——模板会自动填入。
+
+供参考，模板应用的 OAuth 设置如下（可在 **高级 OAuth** 下查看）：
+
+| 字段 | 值 |
+| --- | --- |
+| Flow | Auth Code + PKCE (loopback) |
+| Discovery URL | `https://auth.x.ai/.well-known/openid-configuration` |
+| Client ID | `b1a00492-073a-47ea-816f-4c329264a828` |
+| Scopes | `openid profile email offline_access grok-cli:access api:access` |
+| Refresh skew（秒） | `120` |
+| 默认 token 有效期（秒） | `3600` |
+| 允许的端点 host | `x.ai`, `*.x.ai` |
+| 已勾选 | 请求 nonce、Require refresh token、Refresh on unknown expiry、Persist discovered endpoints |
+
+**Authorization URL**、**Token URL**、**Client Secret**、**Extra Authorize Params** 和 **Extra Headers** 保持为空——OIDC discovery 会提供端点。
+
+### 2. 连接
+
+1. 打开 **供应商**，在供应商列表中选择 **Grok subscription**。
+2. 点击 OAuth 区域的 **Connect**。TresorOne 会在浏览器中打开供应商的授权页面。
+3. 登录符合条件的 Grok 账号并批准授权。让页面正常重定向回来，供应商应显示 **Connected**。
+4. 回到 TresorOne，等待 Connect 按钮下方显示 **Connected**。
+5. 在 **模型** 区域点击 **Fetch Models**，然后在需要的模型旁点击 **Add**。如果无法自动发现模型，点击 **＋ Add Model** 并输入你账号可用的模型 ID。
+
+若要断开连接，点击 **Connect** 旁的 **Disconnect** 并确认。
+
+## xAI API
+
+直接使用 xAI API 需要 xAI Console 的 API 密钥。API 计费与订阅接入是分开的。
+
+1. 在 **供应商** 中，点击 <kbd>⟳ Fetch Providers</kbd>，安装 **xAI Grok API**。
+2. 在列表中选择它，然后在 **认证** 下填入来自 [xAI Console](https://console.x.ai/) 的密钥。
+3. 在 **模型** 区域点击 <kbd>Fetch Models</kbd>，然后在每个需要的模型旁点击 <kbd>+ Add</kbd>。如果无法自动发现模型，点击 <kbd>+ Add Model</kbd> 并输入模型 ID。
+
+若使用 xAI 仅限美国的推理端点，请把 **API Host** 设为 `https://us.api.x.ai`。切换前请先确认所在区域的可用性和定价。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 Grok 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

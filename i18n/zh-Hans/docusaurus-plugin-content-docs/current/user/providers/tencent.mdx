@@ -1,0 +1,32 @@
+---
+title: Tencent (HY)
+description: 使用 TokenHub API 凭证添加腾讯混元（HY）模型。
+---
+
+# Tencent (HY)
+
+[[官方网站]](https://cloud.tencent.com/document/product/1729/111008)
+
+腾讯 HY 模型可以通过 API 密钥认证添加。较早的混元接入正在迁移到 TokenHub。下面的配置使用有明确文档的 TokenHub OpenAI Chat Completions 端点；配置前请先在 TokenHub 中确认你的模型的调用细节。
+
+在 **供应商** 标签页中，点击 <kbd>⟳ Fetch Providers</kbd>，安装 **Tencent HY**。然后选择它，并在 **认证** 下填入来自 **TokenHub API Key 管理** 的密钥。已迁移的模型需要换成 TokenHub 凭证，旧的混元密钥不可用。
+
+在 **模型** 区域点击 <kbd>Fetch Models</kbd>。如果无法自动发现模型，请手动添加 TokenHub **在线推理** 页面或模型详情页显示的确切模型 ID。
+
+## Responses 与 Anthropic 兼容性
+
+现有兼容性报告指出 `hy4-preview` 支持 OpenAI Chat Completions、Responses 和 Anthropic Messages。但报告并未给出后两种格式稳定通用的 TokenHub URL。**不要从 Chat 端点推断这些 URL。**
+
+如果你的模型当前的调用页面明确提供了 Responses 或 Anthropic 端点：
+
+1. 只启用该模型有文档支持的额外格式。
+2. 在 **高级请求** 下，把每个格式的 **按格式 URL** 设置为端点的 origin/基础地址，请求路径设置为文档中的路径，使两者拼接后恰好等于完整的文档 URL。
+3. 确认所需的凭证，并先测试一个请求，再依赖新格式。
+
+对于仍明确使用旧版混元 API 的较早模型，其 Chat host 为 `https://api.hunyuan.cloud.tencent.com`，路径为 `/v1/chat/completions`。仅当当前模型说明仍要求时才使用；已迁移的模型应使用 TokenHub。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 HY 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

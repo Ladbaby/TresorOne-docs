@@ -1,0 +1,36 @@
+---
+title: Z.AI (GLM)
+description: 使用通用 API 或 Coding Plan 凭证添加 Z.AI GLM 模型。
+---
+
+# Z.AI (GLM)
+
+[[官方网站]](https://z.ai/)
+
+GLM 模型可以通过 API 密钥认证添加。通用 API 和 GLM Coding Plan 使用不同的端点。请先按下面的通用 API 配置，或稍后使用本页单独的 Coding Plan 配置。
+
+在 **供应商** 标签页中，点击 <kbd>⟳ Fetch Providers</kbd>，安装 **Z.AI GLM API**。然后选择它，并填入 [Z.AI 快速上手](https://docs.z.ai/guides/overview/quick-start) 中链接的 API Keys 管理页面创建的密钥。
+
+配置模板已设置好通用 API 所需的 OpenAI 请求路径。
+
+在 **模型** 区域点击 <kbd>Fetch Models</kbd>。如果无法自动发现模型，请手动添加控制台中确切的 GLM 模型 ID。
+
+## GLM Coding Plan
+
+Coding Plan 是一个**独立的供应商条目**——目录中名为 **Z.AI GLM Coding Plan**。请通过 <kbd>⟳ Fetch Providers</kbd> 安装它，并使用 Coding Plan 签发的凭证，而不是不相关的通用 API 密钥。
+
+它使用相同的 API host 但不同的请求路径，全部由模板提供：
+
+| 格式 | 按格式请求路径 |
+|---|---|
+| OpenAI | `/api/coding/paas/v4/chat/completions` |
+| OpenAI Responses | `/api/v1/responses` |
+| Anthropic | `/api/anthropic/v1/messages` |
+
+用错端点可能导致无法使用 Coding Plan 额度；团队凭证也可能与普通的 Z.AI 密钥不同。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 GLM 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

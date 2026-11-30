@@ -1,0 +1,123 @@
+---
+title: 插件
+description: 内置转换器插件参考
+---
+
+# 🔌 插件
+
+**插件**是作为规则管线中一步运行的中间件。插件可以转换出站请求、转换入站响应，或两者兼有——网关正是靠插件处理格式转换、请求头注入和内容修复，而你无需编写一行代码。
+
+**插件**区块位于**规则**标签页底部。在这里安装插件包、管理已安装版本、浏览内置目录。你可以编写自己的插件来修改请求、响应、请求头和流式事件，或浏览 [Ladbaby/Tresor-plugins](https://github.com/Ladbaby/Tresor-plugins) 获取可安装的示例与灵感。API 格式转换是内置的自动化能力。
+
+## 📦 安装插件包
+
+安装卡片提供两种来源：
+
+| 来源 | 需要提供 |
+|---|---|
+| **从文件** | 一个带版本号的 JSON 包（最大 8 MiB）——用文件选择器选取。不是仓库 ZIP，也不是原始 JavaScript 文件。 |
+| **从 URL** | 指向 [插件 release](https://github.com/Ladbaby/Tresor-plugins/releases) 中 JSON 包的 HTTPS URL。 |
+
+安装前会弹出确认对话框 *"Install trusted plugin?"*——安装即启用该版本（同一 ID 的其他版本会被禁用），且仅凭摘要无法证明发布者可信。**只安装你信任的代码。**
+
+## 🗂️ 管理已安装版本
+
+插件表格列出所有用户安装的包：
+
+| 列 | 内容 |
+|---|---|
+| **插件** | ID + 版本 |
+| **描述** | 一行摘要 |
+| **启用** | 开关——启用或禁用该版本 |
+| **操作** | 删除按钮（确认对话框） |
+
+**无需重启：** 热重载的版本影响后续请求，而在途请求仍使用其锁定的包。
+
+## ⚠️ Tresor 托管插件
+
+供应商配方可以安装一个*归属于该供应商*的插件——它为该端点塑形请求，不是你在规则管线里挑选的东西。这类包被收纳在折叠的 **Tresor managed plugins (n)** 区块中，让常规插件列表保持只包含你自己的插件。每行标注 `via <provider>`。
+
+该区块被标记为**危险区**：禁用或删除托管插件会使安装它的供应商失效。删除供应商时其托管插件一并移除。
+
+## 🧩 内置插件参考
+
+插件大致分为几类：
+
+### 🔁 格式转换器
+
+请求 → 在 OpenAI、OpenAI Responses、Anthropic Messages 和 Google Gemini 之间互转。
+
+| 插件 ID | 方向 |
+|---|---|
+| `openai2anthropic` | OpenAI Chat Completions → Anthropic Messages |
+| `anthropic2openai` | Anthropic Messages → OpenAI Chat Completions |
+| `openai2responses` | OpenAI Chat Completions → OpenAI Responses |
+| `responses2openai` | OpenAI Responses → OpenAI Chat Completions |
+| `openai2gemini` | OpenAI Chat Completions → Google Gemini |
+| `gemini2openai` | Google Gemini → OpenAI Chat Completions |
+| `anthropic2responses` | Anthropic Messages → OpenAI Responses |
+| `responses2anthropic` | OpenAI Responses → Anthropic Messages |
+| `anthropic2gemini` | Anthropic Messages → Google Gemini |
+| `gemini2anthropic` | Google Gemini → Anthropic Messages |
+
+> **注意：** 你很少需要手动添加这些——当请求格式与供应商声明的格式不匹配时，网关的**自动转换**会插入正确的格式转换器。只有在自动转换不够用或需要更严格控制时才手动添加转换器。
+
+### 🪪 请求头注入
+
+| 插件 ID | 说明 |
+|---|---|
+| `custom_header` | 向出站请求注入固定的键/值 `Authorization` 或其他请求头——适用于供应商期望内部 token 的路由场景 |
+
+### 🖼️ 图片修复
+
+| 插件 ID | 说明 |
+|---|---|
+| `fix_anthropic_images` | 规避某些 Claude Code + llama.cpp 组合下的图片读取怪癖（见 [llama.cpp PR #22536](https://github.com/ggml-org/llama.cpp/pull/22536)） |
+| `fix_openai_images` | 规范化部分上游会拒绝的图片 URL |
+
+### 🛠️ 运维插件
+
+| 插件 ID | 说明 |
+|---|---|
+| `request_logger` | 以 debug 级别记录完整请求体——配合设置中的**载荷捕获**才能在检查器中真正看到 |
+| `response_logger` | 同样的思路，针对响应 |
+| `usage_extractor` | 从响应中提取 token 用量字段，使其显示在日志标签页中 |
+
+## 🔍 插件 ID 从哪来
+
+目录来自网关本身。每次打开规则表单，下拉框都从实时响应填充。安装在网关上的插件（第三方插件、自定义构建）无需更新应用即自动出现。
+
+如果没看到期望的插件：
+
+1. ✅ 确认网关已连接（侧边栏头部的绿色圆点）
+2. 🔄 点击规则页面的刷新按钮
+3. 📦 确认包在插件区块中已安装**且已启用**
+
+## ✏️ 编排
+
+插件在**规则表单 → 管线配置**区块中添加：
+
+1. ➕ 点击 **Add Step** 追加一个新步骤卡片
+2. 🛠️ 从下拉框选择插件
+3. ⚙️ 填写自动生成的选项表单
+4. 🔃 用上/下控件重新排序（若存在拖拽手柄也可拖动）
+5. 💾 保存规则
+
+表单的完整说明（包括多步骤如何拼接、优先级如何确定）见 [规则](rules)。
+
+## 🧪 验证行为
+
+确认插件正确接线的最佳方式是检查实时请求：
+
+1. ⚙️ 启用**设置 → 载荷捕获**
+2. 📡 通过网关发送一个请求
+3. 📺 打开**日志**标签页，点击对应的行
+4. 🔬 将 **Parsed** 视图与原始载荷对比——插件的效果应当清晰可见
+
+检查器 UI 的详细说明见 [日志](logs)。
+
+## 🌐 相关
+
+- 📏 [规则](rules)——把插件组合为管线的表单
+- 📺 [日志](logs)——通过实时检查器验证插件行为
+- ⚙️ [设置 → 载荷捕获](settings.mdx#-载荷捕获)——开启捕获，让检查器有数据可看

@@ -1,0 +1,130 @@
+---
+title: WorkBuddy/CodeBuddy
+description: 将 WorkBuddy/CodeBuddy 指向你的 Tresor 网关，把每个模型名路由到 DeepSeek、MiniMax、llama.cpp 或任何其他已配置的供应商。
+---
+
+# WorkBuddy/CodeBuddy
+
+[WorkBuddy](https://www.workbuddy.ai/)/[CodeBuddy](https://www.codebuddy.ai/) 是腾讯的 AI 智能体与编程助手之一。
+虽然 WorkBuddy/CodeBuddy 支持通过本地配置文件使用自定义模型，但把它指向 Tresor 可以带来：
+- 集中管理不同的模型和供应商。切换 LLM 供应商时无需重新配置 WorkBuddy，只需在 TresorOne 中更改别名组的激活模型。
+- 无需关心底层模型使用的 API 格式差异，Tresor 会在 OpenAI Chat Completion API（WorkBuddy）与其他 API 格式之间**自动转换**（例如 Claude 模型使用 Anthropic messages）。
+
+但它也有缺点：
+- 如果在 Tresor 中用别名映射模型名，对模型专属配置（如推理强度和上下文长度）的控制会更不精确。
+
+本页介绍如何把 WorkBuddy/CodeBuddy 接入 Tresor。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [WorkBuddy](https://www.workbuddy.ai/)/[CodeBuddy](https://www.codebuddy.ai/)。
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`model-workbuddy`
+        - 不要勾选 "Regex Pattern"。
+        - 选择你之前添加的供应商和输出 Model ID。
+    - （可选）重复上述步骤添加 `model-codebuddy`。
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 `apiKey`。
+
+> CodeBuddy 更偏向编程，WorkBuddy 面向日常通用任务。可以考虑默认给 CodeBuddy 映射更强的模型，按需调整。
+
+## 2. 配置 WorkBuddy/CodeBuddy
+
+WorkBuddy/CodeBuddy 支持通过本地 `models.json` 配置文件使用自定义模型。把它指向你的 Tresor 实例：
+
+创建或编辑用户级配置文件：
+
+```
+C:\Users\<your-username>\.codebuddy\models.json
+```
+
+若只想对某个项目生效，请改为创建项目级配置文件：
+
+```
+<your-project>\.codebuddy\models.json
+```
+
+然后添加以下配置：
+
+```json title="~/.codebuddy/models.json"
+{
+  "models": [
+    {
+      "id": "model-workbuddy",
+      "name": "model-workbuddy",
+      "vendor": "Tresor",
+      "url": `http://127.0.0.1:11510/v1/chat/completions`,
+      "apiKey": "sk-proxy-123",
+      "maxInputTokens": 262144,
+      "maxOutputTokens": 32000,
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "relatedModels": {
+        "lite": "model-codebuddy",
+        "reasoning": "model-workbuddy"
+      }
+    },
+    {
+      "id": "model-codebuddy",
+      "name": "model-codebuddy",
+      "vendor": "Tresor",
+      "url": `http://127.0.0.1:11510/v1/chat/completions`,
+      "apiKey": "sk-proxy-123",
+      "maxInputTokens": 262144,
+      "maxOutputTokens": 32000,
+      "supportsToolCall": true,
+      "supportsImages": true
+    }
+  ],
+  "availableModels": [
+    "model-workbuddy",
+    "model-codebuddy"
+  ]
+}
+```
+
+> **Note：** `models.json` 请保存为不带 BOM 的 UTF-8。某些桌面版本无法读取带 UTF-8 BOM 头的本地模型配置文件。
+
+:::note 本地模式的端点
+在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其（加上 `/v1/chat/completions`）作为 `url`。远程模式网关则使用你配置的地址。
+:::
+
+## 3. 重启并选择模型
+
+完全退出 WorkBuddy/CodeBuddy 后重新打开。
+
+在模型选择器中选择：
+
+```
+model-workbuddy
+```
+
+WorkBuddy/CodeBuddy 会把模型名 `model-workbuddy` 发送给 Tresor，Tresor 将请求转发到该别名的激活供应商。
+
+## 4. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+WorkBuddy/CodeBuddy 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 WorkBuddy/CodeBuddy。🎉
+
+例如，轻点一下即可把 `model-workbuddy` 从 `deepseek-v4-pro` 切换到 `MiniMax-M3`，智能体在下一轮就会立即开始使用 MiniMax。
+
+## 🔧 故障排查
+
+| 症状 | 可能原因 | 解决办法 |
+|---|---|---|
+| Tresor 返回 `Authentication Fails` 或 `401` | 已设置代理 API 密钥，但 `apiKey` 不匹配 | 把 `apiKey` 设为 **设置 → 认证 → API Keys** 中的某个密钥，或清空该列表 |
+
+## 📚 另见
+
+- [DeepSeek 的 WorkBuddy/CodeBuddy 指南](https://api-docs.deepseek.com/quick_start/agent_integrations/workbuddy)

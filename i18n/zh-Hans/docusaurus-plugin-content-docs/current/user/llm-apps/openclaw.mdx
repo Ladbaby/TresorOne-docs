@@ -1,0 +1,152 @@
+---
+title: OpenClaw
+description: 将 OpenClaw 指向你的 Tresor 网关，把每个模型名路由到 DeepSeek、MiniMax、llama.cpp 或任何其他已配置的供应商。
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# OpenClaw
+
+[OpenClaw](https://openclaw.ai) 是一个开源的个人 AI 助手，可以连接飞书、微信等主流聊天工具，并可通过 Skills 扩展。
+虽然 OpenClaw 原生支持多种供应商，但把它指向 Tresor 可以带来：
+- 集中管理不同的模型和供应商。切换 LLM 供应商时无需重新配置 OpenClaw，只需在 TresorOne 中更改别名组的激活模型。
+- 无需关心底层模型使用的 API 格式差异，Tresor 会在 OpenAI API（OpenClaw）与其他 API 格式之间**自动转换**（例如 Claude 模型使用 Anthropic messages）。
+
+但它也有缺点：
+- 如果在 Tresor 中用别名映射模型名，对模型专属配置（如推理强度和上下文长度）的控制会更不精确。
+
+本页介绍如何把 OpenClaw 接入 Tresor。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [OpenClaw](https://openclaw.ai)。
+
+<Tabs>
+<TabItem value="Linux/Mac" label="Linux / Mac">
+```bash
+curl -fsSL https://openclaw.ai/install.sh | bash
+```
+</TabItem>
+<TabItem value="Windows" label="Windows">
+```powershell
+iwr -useb https://openclaw.ai/install.ps1 | iex
+```
+</TabItem>
+</Tabs>
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`model-openclaw`
+        - 不要勾选 "Regex Pattern"。
+        - 选择你之前添加的供应商和输出 Model ID。
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 `apiKey`。
+
+## 2. 配置 OpenClaw
+
+OpenClaw 支持连接 OpenAI 兼容端点。
+修改以下字段：
+
+```json title="~/.openclaw/openclaw.json"
+{
+    ...
+    "models": {
+        "mode": "merge",
+        "providers": {
+            "Tresor": {
+                "baseUrl": `http://127.0.0.1:11510/v1`,
+                "apiKey": "sk-proxy-123",
+                "api": "openai-completions",
+                "models": [
+                    {
+                        "id": "model-openclaw",
+                        "name": "model-openclaw",
+                        "api": "openai-completions",
+                        "reasoning": true,
+                        "input": [
+                            "text",
+                            "image"
+                        ],
+                        "cost": {
+                            "input": 0,
+                            "output": 0,
+                            "cacheRead": 0,
+                            "cacheWrite": 0
+                        },
+                        "contextWindow": 262144,
+                        "maxTokens": 32000
+                    }
+                ]
+            }
+        }
+    },
+    "agents": {
+        "defaults": {
+            "model": {
+                "primary": "Tresor/model-openclaw"
+            },
+            ...
+        }
+    }
+    ...
+}
+```
+
+:::note 本地模式的端点
+在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其（加上 `/v1`）作为 `baseUrl`。远程模式网关则使用你配置的地址。
+:::
+
+## 3. 启动 OpenClaw
+
+OpenClaw 提供多种与助手交互的界面：
+
+<Tabs>
+<TabItem value="Web UI" label="Web UI">
+打开 Web UI，在 Chat 页面交互：
+```bash
+openclaw dashboard
+```
+</TabItem>
+<TabItem value="TUI" label="终端 UI">
+在终端中打开 TUI：
+```bash
+openclaw tui
+```
+</TabItem>
+<TabItem value="Chat" label="终端聊天">
+直接在终端中与 OpenClaw 对话：
+```bash
+openclaw terminal
+```
+</TabItem>
+</Tabs>
+
+OpenClaw 会把模型名 `model-openclaw` 发送给 Tresor，Tresor 将请求转发到该别名的激活供应商。
+
+## 4. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+OpenClaw 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 OpenClaw。🎉
+
+例如，轻点一下即可把 `model-openclaw` 从 `deepseek-v4-pro` 切换到 `MiniMax-M3`，助手在下一轮就会立即开始使用 MiniMax。
+
+## 🔧 故障排查
+
+| 症状 | 可能原因 | 解决办法 |
+|---|---|---|
+| Tresor 返回 `401 Unauthorized` | 已设置代理 API 密钥，但 `apiKey` 不匹配 | 把 `apiKey` 设为 **设置 → 认证 → API Keys** 中的某个密钥，或清空该列表 |
+
+## 📚 另见
+
+- [OpenClaw 文档](https://docs.openclaw.ai/providers/litellm)
+- [DeepSeek 的 OpenClaw 指南](https://api-docs.deepseek.com/quick_start/agent_integrations/openclaw)

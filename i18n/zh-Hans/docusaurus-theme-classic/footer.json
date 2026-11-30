@@ -1,0 +1,114 @@
+{
+  "link.title.User Guide": {
+    "message": "用户指南",
+    "description": "The title of the footer links column with title=User Guide in the footer"
+  },
+  "link.title.Add LLMs": {
+    "message": "添加大模型",
+    "description": "The title of the footer links column with title=Add LLMs in the footer"
+  },
+  "link.title.Configure LLM Apps": {
+    "message": "配置 LLM 应用",
+    "description": "The title of the footer links column with title=Configure LLM Apps in the footer"
+  },
+  "link.title.More": {
+    "message": "更多",
+    "description": "The title of the footer links column with title=More in the footer"
+  },
+  "link.item.label.Introduction": {
+    "message": "简介",
+    "description": "The label of footer link with label=Introduction linking to docs/user/getting-started/intro"
+  },
+  "link.item.label.Installation": {
+    "message": "安装",
+    "description": "The label of footer link with label=Installation linking to docs/user/getting-started/installation"
+  },
+  "link.item.label.Connection Modes": {
+    "message": "连接模式",
+    "description": "The label of footer link with label=Connection Modes linking to docs/user/getting-started/connection-modes"
+  },
+  "link.item.label.Dashboard": {
+    "message": "仪表盘",
+    "description": "The label of footer link with label=Dashboard linking to docs/user/reference/stats"
+  },
+  "link.item.label.Providers": {
+    "message": "供应商",
+    "description": "The label of footer link with label=Providers linking to docs/user/reference/downstreams"
+  },
+  "link.item.label.Aliases": {
+    "message": "别名",
+    "description": "The label of footer link with label=Aliases linking to docs/user/reference/aliases"
+  },
+  "link.item.label.Rules": {
+    "message": "规则",
+    "description": "The label of footer link with label=Rules linking to docs/user/reference/rules"
+  },
+  "link.item.label.Plugins": {
+    "message": "插件",
+    "description": "The label of footer link with label=Plugins linking to docs/user/reference/plugins"
+  },
+  "link.item.label.Logs": {
+    "message": "日志",
+    "description": "The label of footer link with label=Logs linking to docs/user/reference/logs"
+  },
+  "link.item.label.Settings": {
+    "message": "设置",
+    "description": "The label of footer link with label=Settings linking to docs/user/reference/settings"
+  },
+  "link.item.label.About": {
+    "message": "关于",
+    "description": "The label of footer link with label=About linking to docs/user/reference/about"
+  },
+  "link.item.label.OpenAI (GPT)": {
+    "message": "OpenAI (GPT)",
+    "description": "The label of footer link with label=OpenAI (GPT) linking to docs/user/providers/openai"
+  },
+  "link.item.label.Anthropic (Claude)": {
+    "message": "Anthropic (Claude)",
+    "description": "The label of footer link with label=Anthropic (Claude) linking to docs/user/providers/anthropic"
+  },
+  "link.item.label.DeepSeek": {
+    "message": "DeepSeek",
+    "description": "The label of footer link with label=DeepSeek linking to docs/user/providers/deepseek"
+  },
+  "link.item.label.Google (Gemini)": {
+    "message": "Google (Gemini)",
+    "description": "The label of footer link with label=Google (Gemini) linking to docs/user/providers/google"
+  },
+  "link.item.label.Z.AI (GLM)": {
+    "message": "Z.AI (GLM)",
+    "description": "The label of footer link with label=Z.AI (GLM) linking to docs/user/providers/zai"
+  },
+  "link.item.label.Claude Code": {
+    "message": "Claude Code",
+    "description": "The label of footer link with label=Claude Code linking to docs/user/llm-apps/claude-code"
+  },
+  "link.item.label.Claude Desktop": {
+    "message": "Claude Desktop",
+    "description": "The label of footer link with label=Claude Desktop linking to docs/user/llm-apps/claude-desktop"
+  },
+  "link.item.label.Codex": {
+    "message": "Codex",
+    "description": "The label of footer link with label=Codex linking to docs/user/llm-apps/codex"
+  },
+  "link.item.label.OpenCode": {
+    "message": "OpenCode",
+    "description": "The label of footer link with label=OpenCode linking to docs/user/llm-apps/opencode"
+  },
+  "link.item.label.OpenClaw": {
+    "message": "OpenClaw",
+    "description": "The label of footer link with label=OpenClaw linking to docs/user/llm-apps/openclaw"
+  },
+  "link.item.label.Tresor Source": {
+    "message": "Tresor 源代码",
+    "description": "The label of footer link with label=Tresor Source linking to https://github.com/ladbaby/Tresor"
+  },
+  "link.item.label.TresorOne Source": {
+    "message": "TresorOne 源代码",
+    "description": "The label of footer link with label=TresorOne Source linking to https://github.com/ladbaby/TresorOne"
+  },
+  "copyright": {
+    "message": "版权所有 © 2026 TresorOne。由 Docusaurus 构建。",
+    "description": "The footer copyright"
+  }
+}

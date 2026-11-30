@@ -1,0 +1,46 @@
+---
+title: Alibaba (Qwen)
+description: 使用对应区域的 API 凭证添加阿里云百炼（Model Studio）的 Qwen 模型。
+---
+
+# Alibaba (Qwen)
+
+[[官方网站]](https://www.alibabacloud.com/help/en/model-studio/)
+
+Qwen 模型可以通过阿里云百炼的 API 密钥认证添加。按量付费支持 OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages 三种格式。
+
+在 **供应商** 标签页中，点击 <kbd>⟳ Fetch Providers</kbd>，安装与你所在区域对应的条目：
+
+| 条目 | 端点 |
+|---|---|
+| **Alibaba Qwen (Beijing)** | `https://dashscope.aliyuncs.com` |
+| **Alibaba Qwen (Hong Kong)** | `https://cn-hongkong.dashscope.aliyuncs.com` |
+| **Alibaba Qwen (Singapore)** | `https://dashscope-intl.aliyuncs.com` |
+| **Alibaba Qwen (US Virginia)** | `https://dashscope-us.aliyuncs.com` |
+
+密钥是**区分区域**的：某个区域签发的密钥不能用于其他区域。然后选择该供应商，并在 **认证** 下填入按 [阿里云 API 密钥指南](https://www.alibabacloud.com/help/en/model-studio/get-api-key) 获取的密钥。
+
+配置模板已经设置好各格式的请求路径，**高级请求** 下的内容无需修改。
+
+在 **模型** 区域点击 <kbd>Fetch Models</kbd>。如果无法自动发现模型，请手动添加你所在区域百炼控制台中确切的 Qwen 模型 ID。
+
+## 区域与套餐
+
+密钥、端点和模型可用性均与区域绑定。若要使用其他区域，请安装该区域的目录条目（或修改 **API Host**），并使用该区域签发的密钥：
+
+| 区域 | API host |
+|---|---|
+| 中国·北京 | `https://dashscope.aliyuncs.com` |
+| 新加坡 | `https://dashscope-intl.aliyuncs.com` |
+| 美国·弗吉尼亚 | `https://dashscope-us.aliyuncs.com` |
+| 中国·香港 | `https://cn-hongkong.dashscope.aliyuncs.com` |
+
+对于这些共享 host，各格式的请求路径保持不变。阿里云还会发布工作空间专属的 host，例如新加坡的 `https://YOUR-WORKSPACE-ID.ap-southeast-1.maas.aliyuncs.com`；需要时请从工作空间的调用说明中复制对应的 host。
+
+**Alibaba Coding Plan 不支持 Responses。** 使用该套餐时，只勾选 OpenAI 和 Anthropic，并采用其文档指定的端点和凭证，不要假设按量付费的配置同样适用。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 Qwen 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

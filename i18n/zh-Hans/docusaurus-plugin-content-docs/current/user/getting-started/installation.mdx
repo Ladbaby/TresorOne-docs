@@ -1,0 +1,123 @@
+---
+title: 安装
+description: 在你的平台上安装 TresorOne
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 📦 安装
+
+TresorOne 以单个应用的形式分发。每个 [GitHub Release](https://github.com/ladbaby/TresorOne/releases) 会为每个支持的平台附带一个安装包，外加一个 `Source code` 压缩包。
+
+## 📥 下载 Release
+
+从下表中找到与你平台对应的一行，点击资产名称开始下载：
+
+| 平台 | 资产 | 类型 | 说明 |
+|---|---|---|---|
+| 🪟 **Windows** | [Setup (x64)](https://github.com/ladbaby/TresorOne/releases/latest) | `TresorOne-windows-x64-setup.exe` | 标准安装程序；将应用安装到 `%LOCALAPPDATA%\Programs\TresorOne\`，并创建开始菜单和桌面快捷方式 |
+| 🪟 **Windows（便携版）** | [Portable (x64)](https://github.com/ladbaby/TresorOne/releases/latest) | `TresorOne-windows-x64-portable.zip` | 无需安装——解压后在任意位置运行 `TresorOne.exe`；适合无法安装软件的机器 |
+| 🍎 **macOS** | [Universal](https://github.com/ladbaby/TresorOne/releases/latest) | `TresorOne-macos-universal.tar.gz` | 单一通用二进制（Intel + Apple Silicon）；解压后将 `TresorOne.app` 拖入**应用程序**文件夹 |
+| 🐧 **Linux** | [tar.gz (x64)](https://github.com/ladbaby/TresorOne/releases/latest) | `TresorOne-linux-x64.tar.gz` | x86_64 tar 包；解压后运行自带的 `TresorOne` 二进制 |
+| 🤖 **Android** | [arm64](https://github.com/ladbaby/TresorOne/releases/latest) | `TresorOne-android-arm64-release.apk` | 仅支持 arm64 的侧载 APK。在设备上打开文件即可安装 |
+| 🍎 **iOS** | TestFlight（独立计划） | — | iOS 构建不作为 Release 资产发布——请通过 [GitHub issue](https://github.com/ladbaby/TresorOne/issues) 申请 TestFlight 测试资格 |
+
+:::info
+在 GitHub 页面点击 **"… download all" → "Download as zip"** 可同时获取 `Source code (zip)` 压缩包和各平台二进制；或先使用 [`checksums.txt`](https://github.com/ladbaby/TresorOne/releases/latest) 文件校验单个资产再运行。
+:::
+
+### 选择合适的下载项
+
+- **Windows 用户**——首选 **Setup** 安装程序；除非你需要把应用放在 U 盘或完全自己控制的文件夹里运行（公司电脑、受限账户），那种情况使用 **Portable** zip。
+- **Apple Silicon 上的 macOS 用户**——无论什么架构都选 **Universal** tar 包。**不要**寻找 `aarch64` 专用产物；没有这个东西。
+- **Linux 用户**——Release 中没有 `.deb`、`.rpm` 或 `.AppImage`。把 tar 包解压到 `$PATH` 上的任意目录（例如 `~/.local/bin/`），然后运行 `TresorOne`。
+
+## 🚀 各平台安装步骤
+
+<Tabs>
+  <TabItem value="windows-setup" label="Windows（Setup）">
+    1. 运行 `TresorOne-windows-x64-setup.exe`
+    2. 如果 Windows SmartScreen 在首次启动时拦截，点击 **更多信息 → 仍要运行**
+    3. 安装程序将应用放置于 `%LOCALAPPDATA%\Programs\TresorOne\` 并创建开始菜单快捷方式。更新会覆盖安装到同一目录。
+  </TabItem>
+  <TabItem value="windows-portable" label="Windows（便携版）">
+    1. 将 `TresorOne-windows-x64-portable.zip` 解压到自选文件夹（例如 `C:\Apps\TresorOne\`）
+    2. 双击 `TresorOne.exe` 启动
+    3. （可选）将可执行文件固定到开始菜单或任务栏以便日后使用
+  </TabItem>
+  <TabItem value="macos" label="macOS">
+    1. 解压 `TresorOne-macos-universal.tar.gz`——会得到 `TresorOne.app` 应用包
+    2. 将 `TresorOne.app` 拖入**应用程序**文件夹
+    3. 首次启动可能需要**右键 → 打开**来绕过「身份不明的开发者」提示。之后的启动可正常进行。
+  </TabItem>
+  <TabItem value="linux" label="Linux">
+    1. 将压缩包解压到自选文件夹
+    2. 为二进制添加可执行权限并运行。若想让它随处可用，把二进制放到 `$PATH` 上的目录（例如 `~/.local/bin/`）
+    3. 从终端启动；若想要启动器图标，可在 `~/.local/share/applications/` 下创建一个 `.desktop` 文件
+
+    :::tip
+    在 Wayland 上，如果你的发行版没有默认附带 `libgtk-3-0` 和 `libnotify-bin`，可能需要手动安装。大多数现代发行版开箱即有。
+    :::
+  </TabItem>
+  <TabItem value="android" label="Android">
+    1. 从 Release 页面下载 `TresorOne-android-arm64-release.apk`
+    2. 将 APK 传到设备上，点击安装（设备会先要求允许来自文件管理器 / 浏览器的安装）
+    3. 从主屏幕启动 **TresorOne**
+
+    :::tip
+    为你用于侧载的文件管理器或浏览器启用**安装未知应用**。多数启动器在打开 APK 时会自动引导你到该设置。
+    :::
+
+    :::caution
+    Release APK **仅支持 arm64**。x86_64 的 Android 模拟器（如某些 Android Studio AVD）会拒绝安装。请使用 arm64 的 AVD 镜像。
+    :::
+  </TabItem>
+  <TabItem value="ios" label="iOS">
+    iOS 构建**不附带在 GitHub Release 中**。要在 iOS 上安装 TresorOne：
+
+    1. 提交一个 [GitHub issue](https://github.com/ladbaby/TresorOne/issues) 申请 TestFlight 资格——提供你的 Apple ID 邮箱，以便将你加入测试群组
+    2. 通过审核后，从 App Store 安装 **TestFlight**
+    3. 接受邀请邮件，然后在 TestFlight 中安装 TresorOne
+    4. TestFlight 构建 90 天后过期——按提示重新安装即可
+  </TabItem>
+</Tabs>
+
+## 🚀 首次运行
+
+首次启动 TresorOne 时，**连接**页面提供两种模式：
+
+- 🚀 **默认（本地模式）**——一键完成：从 GitHub Releases 下载 Tresor 二进制、自动生成配置、以后台进程启动网关并连接
+- ☁️ **高级（远程连接）**——输入端点（`http://127.0.0.1:11510`）和密码，连接任意正在运行的 Tresor 网关
+
+两种流程的完整说明见[连接模式](connection-modes)。
+
+## ℹ️ 版本信息
+
+打开**设置 → 关于**可查看：
+
+- 🔖 **应用版本**
+- 🛠️ **构建信息**——Flutter SDK、框架版本
+- 🔗 **链接**——Tresor 与 TresorOne 的 GitHub 仓库
+
+## 🆘 故障排查
+
+### Windows SmartScreen 拦截安装程序
+
+> **提示：** 点击**更多信息 → 仍要运行**。开发构建未签名；正式构建在挂到 GitHub Release 之前会完成签名。
+
+### macOS 提示应用来自身份不明的开发者
+
+> **提示：** 在 Finder 中右键点击 `.app`，选择**打开**，然后在弹窗中确认。打开一次之后，双击即可正常启动。
+
+### Linux：缺少 GTK 库
+
+> **提示：** 安装运行时依赖：`sudo apt install libgtk-3-0 libnotify-bin`（Debian/Ubuntu）或你所在发行版的等价命令。Release tar 包不捆绑 GTK。
+
+### Android 模拟器报 "INSTALL_FAILED_NO_MATCHING_ABIS"
+
+> **提示：** Release APK **仅支持 arm64**。把 AVD 切换到 `arm64-v8a` 系统镜像。
+
+### 首次启动应用卡顿
+
+> **提示：** TresorOne 启动时会执行初始化（加载插件元数据等）。后续启动会复用缓存状态，明显更快。

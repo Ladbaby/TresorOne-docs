@@ -1,0 +1,172 @@
+---
+title: Claude Code
+description: 将 Claude Code CLI 或 VS Code 扩展指向你的 Tresor 网关，把每个 Claude 模型名路由到 DeepSeek、MiniMax、llama.cpp 或任何其他已配置的供应商。
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Claude Code
+
+[Claude Code](https://code.claude.com/docs/en/overview) 是 Anthropic 官方的 CLI 智能体，同时也有 [VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)。
+把它指向一个运行中的 Tresor 实例后，你可以保留 Anthropic 的客户端体验，同时在 Anthropic、DeepSeek、MiniMax、本地 `llama.cpp` 服务器或任何其他已配置的供应商之间**热切换**底层模型——全部在 TresorOne 中完成。
+
+无需关心底层模型使用的 API 格式差异，Tresor 会在 Anthropic API（Claude Code）与其他 API 格式之间**自动转换**（例如 gpt-5.5 使用 OpenAI Responses）。
+
+本页介绍如何把 Claude Code CLI 或 VS Code 扩展接入 Tresor。
+如需在 Claude Desktop 内使用 Claude Code，请改看 [Claude Desktop 指南](/docs/user/llm-apps/claude-desktop)。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [Claude Code CLI](https://docs.claude.com/en/docs/claude-code/overview) 或 [VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)。
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`claude-opus.*`
+        - 勾选 "Regex Pattern"
+        - 选择你之前添加的供应商和输出 Model ID。
+    - 重复上述新建别名组的步骤，添加 `claude-sonnet.*` 和 `claude-haiku.*`
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 `ANTHROPIC_AUTH_TOKEN`。
+
+> 如果一个未宣告的名字（如 `claude-opus-4-8`）请求 Tresor，匹配最精确的别名仍会处理它（此例中为 `claude-opus.*`）。可选的宣告名字不会限制正则别名组对模型名的匹配能力。
+
+## 2. 配置 Claude Code
+
+<Tabs>
+  <TabItem value="cli" label="Claude Code CLI" default>
+    <Tabs>
+    <TabItem value="bash" label="Linux / macOS" default>
+        ```bash
+        export ANTHROPIC_BASE_URL=`http://127.0.0.1:11510`
+        export ANTHROPIC_AUTH_TOKEN="sk-proxy-123"
+        export ANTHROPIC_MODEL="claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_OPUS_MODEL="claude-opus" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        export ANTHROPIC_DEFAULT_HAIKU_MODEL="claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        export CLAUDE_CODE_SUBAGENT_MODEL="claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        ```
+    </TabItem>
+    <TabItem value="powershell" label="Windows (PowerShell)">
+        ```powershell
+        $env:ANTHROPIC_BASE_URL = `http://127.0.0.1:11510`
+        $env:ANTHROPIC_AUTH_TOKEN = "sk-proxy-123"
+        $env:ANTHROPIC_MODEL = "claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet" # can be omitted, since we have used wildcard alias in Tresor
+        $env:ANTHROPIC_DEFAULT_HAIKU_MODEL = "claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        $env:CLAUDE_CODE_SUBAGENT_MODEL = "claude-haiku" # can be omitted, since we have used wildcard alias in Tresor
+        ```
+    </TabItem>
+    </Tabs>
+    :::tip 持久化这些变量
+    把 `export` 行放进你的 shell 配置文件（`~/.bashrc`、`~/.zshrc`，PowerShell 则是 `$PROFILE`），让每个新 shell 都继承它们。Claude Code 只在启动时读取这些变量——修改配置后需要重启 CLI。
+    :::
+
+    :::note 本地模式的端点
+    在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其作为 `ANTHROPIC_BASE_URL`。远程模式网关则使用你配置的地址。
+    :::
+  </TabItem>
+  <TabItem value="extension" label="VS Code 扩展">
+    在 VS Code 的设置页面：
+
+    1. 启用 "Claude Code: Disable Login Prompt"
+    2. 启用 "Claude Code: Hide Onboarding"
+    3. 在 "Claude Code: Environment Variables" 中点击 "Edit in settings.json"，添加以下内容：
+
+        ```json
+        "claudeCode.environmentVariables": [
+            {
+                "name": "ANTHROPIC_BASE_URL",
+                "value": `http://127.0.0.1:11510`
+            },
+            {
+                "name": "ANTHROPIC_AUTH_TOKEN",
+                "value": "sk-proxy-123"
+            },
+            {
+                "name": "ANTHROPIC_MODEL",
+                "value": "claude-sonnet"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+                "value": "claude-opus"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+                "value": "claude-sonnet"
+            },
+            {
+                "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+                "value": "claude-haiku"
+            },
+            {
+                "name": "CLAUDE_CODE_SUBAGENT_MODEL",
+                "value": "claude-haiku"
+            }
+        ],
+        ```
+
+    :::warning
+    对于**远程连接**，如果你把 "ANTHROPIC_BASE_URL" 设为 `http://127.0.0.1:11510`，Claude Code 扩展会尝试连接远程服务器的 11510 端口。此时你可以：
+    - 使用 SSH RemoteForward（`-R 11510:localhost:11510`）把你电脑的 11510 端口映射到远程服务器的 11510 端口。
+    - 在公网服务器上托管一个 Tresor 实例，将其监听地址设为 "0.0.0.0:11510"（设置 → 基础配置 → 绑定地址），然后把 "ANTHROPIC_BASE_URL" 设为 `http://YOUR_PUBLIC_SERVER_IP:11510`。如果希望与这台远程 Tresor 实例加密通信，可以考虑 Zerotier/Tailscale，或用 Nginx+certbot 启用 HTTPS。
+    - 在该远程服务器上也安装 Tresor（两个 Tresor 实例）。
+    :::
+  </TabItem>
+</Tabs>
+
+## 3. 启动 Claude Code
+
+<Tabs>
+  <TabItem value="cli" label="Claude Code CLI" default>
+
+    ```bash
+    cd /path/to/my-project
+    claude
+    ```
+  </TabItem>
+  <TabItem value="extension" label="VS Code 扩展">
+    重启 VS Code 即可开始使用。
+  </TabItem>
+</Tabs>
+
+Claude Code 会把你在 `ANTHROPIC_MODEL` 中设置的模型名发送给 Tresor，Tresor 通过匹配的别名组解析它，并把请求转发到该别名的**激活**供应商。
+
+你甚至可以在 Claude Code 中用 `/model` 命令把模型切换为 Opus、Sonnet 或 Haiku：它们会分别被正则通配别名 `claude-opus.*`、`claude-sonnet.*` 和 `claude-haiku.*` 匹配，并映射到你在别名标签页中指定的模型。
+
+## 4. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+Claude Code 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 Claude Code。🎉
+
+例如，轻点一下即可把 `claude-sonnet` 从 `deepseek-flash` 切换到 `MiniMax-M2.7`，智能体在下一轮就会立即开始使用 MiniMax。
+
+## 5. 在 Claude Code 中使用 Web Search
+
+Tresor 与 Anthropic Messages 端点完全 API 兼容，因此 **Web Search** 工具的用法与官方 Anthropic API 相同：当 Claude Code 的模型判断问题需要最新信息时，它会调用 Web Search 工具，搜索经由当前激活的供应商执行。
+
+如果激活的供应商是 DeepSeek，搜索和总结的 LLM 调用都走 DeepSeek，因此每次搜索可能产生额外 token 费用（多一次 LLM 调用来总结检索到的页面）。
+
+如果激活的供应商是本地 `llama.cpp` 服务器，除非该后端自己暴露了此工具，否则 Web Search 不可用。
+
+## 🔧 故障排查
+
+| 症状 | 可能原因 | 解决办法 |
+|---|---|---|
+| Tresor 返回 `401 Unauthorized` | 已设置代理 API 密钥，但 `ANTHROPIC_AUTH_TOKEN` 不匹配 | 把 `ANTHROPIC_AUTH_TOKEN` 设为 **设置 → 认证 → API Keys** 中的某个密钥，或清空该列表 |
+| Tresor 返回 `404 model not found` | 别名存在，但所选供应商不可达 | 打开 **日志**，点击失败的请求行，查看供应商错误。确认供应商的 **API Host**，并检查本地 `llama-server` 是否在运行 |
+| 响应来自错误的模型 | 缺少某个别名，或匹配到了别的正则 | 在 **别名** 标签页检查该输入模型的激活卡片；正则组需要勾选 "Regex Pattern" |
+
+## 📚 另见
+
+- [DeepSeek 的 Claude Code 指南](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/)

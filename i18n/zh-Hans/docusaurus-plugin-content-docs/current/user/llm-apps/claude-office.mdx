@@ -1,0 +1,80 @@
+---
+title: Claude for Microsoft 365
+description: 将 Claude for Microsoft 365 指向你的 Tresor 网关，把每个 Claude 模型名路由到 DeepSeek、MiniMax、llama.cpp 或任何其他已配置的供应商。
+---
+
+# Claude for Microsoft 365
+
+[Claude for Microsoft 365](https://marketplace.microsoft.com/en-us/product/office/wa200010725?tab=overview) 是 Anthropic 官方推出的 Word、Excel、PowerPoint 和 Outlook 插件。把它指向一个运行中的 Tresor 实例后，你可以保留 Anthropic 的客户端体验，同时在 Anthropic、DeepSeek、MiniMax、本地 `llama.cpp` 服务器或任何其他已配置的供应商之间**热切换**底层模型——全部在 TresorOne 中完成。
+
+无需关心底层模型使用的 API 格式差异，Tresor 会在 Anthropic API（Claude for Microsoft 365）与其他 API 格式之间**自动转换**（例如 gpt-5.5 使用 OpenAI Responses）。
+
+本页介绍如何把 Claude for Microsoft 365 接入 Tresor。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [Claude for Microsoft 365](https://marketplace.microsoft.com/en-us/product/office/wa200010725?tab=overview)。
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`claude-opus.*`
+        - 勾选 "Regex Pattern"
+        - 选择你之前添加的供应商和输出 Model ID。
+    - 重复上述新建别名组的步骤，添加 `claude-sonnet.*` 和 `claude-haiku.*`
+    - 展开每个正则组并点击 <kbd>+ Add Name</kbd>：
+        - 别名 `claude-opus.*`：添加宣告名字 `claude-opus`
+        - 别名 `claude-sonnet.*`：添加宣告名字 `claude-sonnet`
+        - 别名 `claude-haiku.*`：添加宣告名字 `claude-haiku`
+
+        > WARNING: 与 [Claude Code 配置指南](/docs/user/llm-apps/claude-code)不同，宣告名字是**必需**的，否则 Claude for Microsoft 365 无法检测到可用模型！
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 "Token"。
+
+> 如果一个未宣告的名字（如 `claude-opus-4-8`）请求 Tresor，匹配最精确的别名仍会处理它（此例中为 `claude-opus.*`）。可选的宣告名字不会限制正则别名组对模型名的匹配能力。
+
+## 2. 配置 Claude for Microsoft 365
+
+启动任意一个 Office 应用（Word、Excel、PowerPoint 或 Outlook），点击 <kbd>Cloud provider or gateway</kbd>
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-09-11-11-11.png)
+
+在 Gateway 区域填写：
+
+|字段|值|
+|---|---|
+|Gateway URL|http://127.0.0.1:11510
+|Token|你在 **设置 → 认证 → API Keys** 中的某个密钥（例如 `sk-proxy-123`）
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-09-11-13-36.png)
+
+点击 <kbd>Continue</kbd>。
+它会测试所有以 `claude-` 开头的模型的连通性，请确保它们都可达。
+成功后：
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-09-11-18-47.png)
+
+其余 Office 应用会自动同步这份设置，无需逐个配置。
+
+:::note 本地模式的端点
+在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其作为 Gateway URL。远程模式网关则使用你配置的地址。
+:::
+
+## 3. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+Claude for Microsoft 365 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 Claude for Microsoft 365。🎉
+
+例如，轻点一下即可把 `claude-sonnet` 从 `deepseek-flash` 切换到 `MiniMax-M2.7`，智能体在下一轮就会立即开始使用 MiniMax。
+
+## 📚 另见
+
+- [Claude Microsoft 365 文档](https://claude.com/docs/office-agents/overview)

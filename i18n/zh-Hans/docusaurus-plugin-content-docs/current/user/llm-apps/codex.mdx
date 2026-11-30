@@ -1,0 +1,106 @@
+---
+title: Codex
+description: 将 Codex（CLI、ChatGPT 桌面版、VS Code 扩展）指向你的 Tresor 网关，通过 DeepSeek 或任何其他兼容 Responses API 的供应商路由请求。
+---
+
+# Codex
+
+[Codex](https://openai.com/codex) 是 OpenAI 的 AI 编程助手。
+它通过 [OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview/) 与模型通信。
+把 Codex 指向一个运行中的 Tresor 实例后，你可以保留 Codex 的客户端体验，同时在 Anthropic、DeepSeek、MiniMax、本地 `llama.cpp` 服务器或任何其他已配置的供应商之间**热切换**底层模型——全部在 TresorOne 中完成。
+
+所有 Codex 客户端——**Codex CLI**、**ChatGPT 桌面应用**和 **VS Code 的 Codex IDE 扩展**——共用同一个配置文件（`~/.codex/config.toml`）。配置一次，三个客户端即可全部使用该模型。
+
+无需关心底层模型使用的 API 格式差异，Tresor 会在 OpenAI Responses API（Codex）与其他 API 格式之间**自动转换**（例如 claude-opus-5 使用 Anthropic API）。
+
+本页介绍如何把 Codex 接入 Tresor。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [Codex CLI](https://openai.com/codex)（或 ChatGPT 桌面应用 / Codex VS Code 扩展）。
+- 至少启动过一次 Codex，以便创建 `~/.codex` 目录。
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`gpt-.*`
+            > 你也可以改为添加三个不同的别名组 `gpt-.*sol`、`gpt-.*terra` 和 `gpt-.*luna`，实现更精确的映射控制。
+        - 勾选 "Regex Pattern"
+        - 选择你之前添加的供应商和输出 Model ID。
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 `experimental_bearer_token`。
+
+> 如果一个未宣告的名字（如 `gpt-5.3`）请求 Tresor，匹配最精确的别名仍会处理它（此例中为 `gpt-.*`）。可选的宣告名字不会限制正则别名组对模型名的匹配能力。
+
+## 2. 配置 Codex
+
+### （可选）登录你的 OpenAI 账号
+
+如果在修改 `config.toml` 之前先登录，那么修改 `config.toml` 之后你仍能通过同一账号使用远程控制。
+
+### 编辑 `config.toml`
+
+```toml title="~/.codex/config.toml"
+model_provider = "tresor"
+model = "gpt-5.6-sol"
+model_reasoning_effort = "high"
+
+[model_providers.tresor]
+name = "tresor"
+base_url = `http://127.0.0.1:11510/v1`
+experimental_bearer_token = "sk-proxy-123"
+wire_api = "responses"
+requires_openai_auth = true
+```
+
+:::note 本地模式的端点
+在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其（加上 `/v1`）作为 `base_url`。远程模式网关则使用你配置的地址。
+:::
+
+## 3. 启动 Codex
+
+配置完成后，三个 Codex 客户端都会读取同一个 `~/.codex/config.toml`——无需按客户端分别配置：
+
+* **Codex CLI**：进入项目目录，运行 `codex` 命令。
+
+  ```bash
+  cd /path/to/my-project
+  codex
+  ```
+
+* **ChatGPT 桌面应用**：与 Codex CLI 共用同一配置；安装应用后即可直接使用。
+
+* **VS Code 的 Codex IDE 扩展**：与 Codex CLI 共用同一配置；安装扩展后即可直接使用。
+
+试着发送一条消息。
+**如果在 TresorOne 的日志标签页看到该请求，说明配置已生效。**
+
+### 切换供应商后的会话历史
+
+如果切换到 Tresor 后之前的会话似乎消失了，不用担心——没有任何内容被删除。Codex 按登录方式将会话历史分组存储：用官方 ChatGPT 订阅创建的会话与用第三方 API（如 Tresor）创建的会话相互分开，界面只显示与当前配置匹配的那一组。恢复之前的配置即可找回早先的会话，而 Tresor 的会话会相应被隐藏。切换后请重启 ChatGPT 客户端以生效。
+
+## 4. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+Codex 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 Codex。🎉
+
+例如，如果你配置了多个供应商（DeepSeek、本地 `llama.cpp` 服务器等），在 TresorOne 中轻点一下即可切换，智能体在下一轮就会立即开始使用新模型。
+
+## 🔧 故障排查
+
+| 症状 | 可能原因 | 解决办法 |
+| --- | --- | --- |
+| Tresor 返回 `401 Unauthorized` | 已设置代理 API 密钥，但 `config.toml` 中的 `experimental_bearer_token` 不匹配 | 把 `experimental_bearer_token` 设为 **设置 → 认证 → API Keys** 中的某个密钥。 |
+| Tresor 返回 `404 model not found` | `~/.codex/config.toml` 中的 "model" 没有匹配到任何别名 | 确认 "model" 至少能匹配一个别名。 |
+
+## 📚 另见
+
+- [DeepSeek 的 Codex 指南](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/)

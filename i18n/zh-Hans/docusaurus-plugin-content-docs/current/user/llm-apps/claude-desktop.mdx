@@ -1,0 +1,104 @@
+---
+title: Claude Desktop (Cowork)
+description: 将 Claude Desktop (Cowork) 指向你的 Tresor 网关，把每个 Claude 模型名路由到 DeepSeek、MiniMax、llama.cpp 或任何其他已配置的供应商。
+---
+
+# Claude Desktop (Cowork)
+
+[Claude Desktop](https://claude.com/download) 是 Anthropic 官方的桌面应用，同时包含 Claude Cowork 和 Claude Code（CLI 智能体）。把它指向一个运行中的 Tresor 实例后，你可以保留 Anthropic 的客户端体验，同时在 Anthropic、DeepSeek、MiniMax、本地 `llama.cpp` 服务器或任何其他已配置的供应商之间**热切换**底层模型——全部在 TresorOne 中完成。
+
+无需关心底层模型使用的 API 格式差异，Tresor 会在 Anthropic API（Claude Desktop）与其他 API 格式之间**自动转换**（例如 gpt-5.5 使用 OpenAI Responses）。
+
+本页介绍如何把 Claude Desktop 接入 Tresor。
+
+## ✅ 前置条件
+
+- 已按[安装指南](/docs/user/getting-started/installation)安装 TresorOne 并连接到 Tresor 网关。
+- 已安装 [Claude app](https://claude.com/download)。
+
+## 1. 在 TresorOne 中配置 Tresor
+
+1. 在 **供应商** 标签页
+
+    - 点击 <kbd>⟳ Fetch Providers</kbd> 并安装你准备使用的供应商，然后粘贴其 API 密钥。
+    - 如果目录中没有该供应商，点击 <kbd>+ Add Provider</kbd> 手动填写各字段。
+2. 在 **别名** 标签页
+
+    - 新建一个别名组
+        - 输入 Model ID：`claude-opus.*`
+        - 勾选 "Regex Pattern"
+        - 选择你之前添加的供应商和输出 Model ID。
+    - 重复上述新建别名组的步骤，添加 `claude-sonnet.*` 和 `claude-haiku.*`
+    - 展开每个正则组并点击 <kbd>+ Add Name</kbd>：
+        - 别名 `claude-opus.*`：添加宣告名字 `claude-opus`
+        - 别名 `claude-sonnet.*`：添加宣告名字 `claude-sonnet`
+        - 别名 `claude-haiku.*`：添加宣告名字 `claude-haiku`
+
+        > WARNING: 与 [Claude Code 配置指南](/docs/user/llm-apps/claude-code)不同，宣告名字是**必需**的，否则 Claude Desktop 无法检测到可用模型！
+3. 在 **设置** 标签页
+
+    - 打开 **认证**，点击 <kbd>+ Add API Key</kbd>（例如 `sk-proxy-123`）。复制它，稍后我们要填入 "Gateway API key"。
+
+> 如果一个未宣告的名字（如 `claude-opus-4-8`）请求 Tresor，匹配最精确的别名仍会处理它（此例中为 `claude-opus.*`）。可选的宣告名字不会限制正则别名组对模型名的匹配能力。
+
+## 2. 配置 Claude Desktop
+
+### 第 1 步：启用开发者模式
+
+启动 Claude Desktop——无需登录。
+打开 <kbd>Help</kbd> > <kbd>Troubleshooting</kbd> > <kbd>Enable Developer Mode</kbd>。
+这会在菜单栏中添加 <kbd>Developer</kbd> 菜单。
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-08-23-00-21.png)
+
+### 第 2 步：打开 Configure Third-Party Inference
+
+在菜单栏点击 <kbd>Developer</kbd> > <kbd>Configure Third-Party Inference…</kbd>
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-08-23-04-29.png)
+
+### 第 3 步：填写网关凭证
+
+将连接方式设为 **Gateway** 并填入你的 Tresor 凭证：
+
+|字段|	值|
+|---|---|
+|Gateway base URL|http://127.0.0.1:11510
+|Gateway API key|你在 **设置 → 认证 → API Keys** 中的某个密钥（例如 `sk-proxy-123`）
+|Gateway auth scheme|	bearer
+
+![](../../../../../../docs-content/user/llm-apps/image/2026-08-08-23-11-01.png)
+
+点击 Apply locally 保存设置。
+
+:::note 本地模式的端点
+在本地模式下，TresorOne 每次启动都会挑选一个可用的回环端口。请查看标题栏 / 连接指示器中的已连接端点，并将其作为 Gateway base URL。远程模式网关则使用你配置的地址。
+:::
+
+## 3. 启动 Claude Desktop
+
+完全退出 Claude Desktop 后重新打开。
+在启动界面选择 Continue with Gateway（显示为 “Local configuration”）。
+无需 Anthropic 账号。
+
+模型选择器现在会显示通过你的 Tresor 连接可用的模型（`claude-opus`、`claude-sonnet` 和 `claude-haiku`）。
+
+## 4. 在 TresorOne 中热切换
+
+打开 TresorOne，进入 **别名** 标签页，点击任意同级选项卡片将其设为激活。
+Claude Desktop 的*下一个*请求就会被路由到新供应商——无需重启 Tresor 或 Claude Desktop。🎉
+
+例如，轻点一下即可把 `claude-sonnet` 从 `deepseek-flash` 切换到 `MiniMax-M2.7`，智能体在下一轮就会立即开始使用 MiniMax。
+
+## 5. 在 Claude Desktop 中使用 Web Search
+
+Tresor 与 Anthropic Messages 端点完全 API 兼容，因此 **Web Search** 工具的用法与官方 Anthropic API 相同：当 Claude Desktop 的模型判断问题需要最新信息时，它会调用 Web Search 工具，搜索经由当前激活的供应商执行。
+
+如果激活的供应商是 DeepSeek，搜索和总结的 LLM 调用都走 DeepSeek，因此每次搜索可能产生额外 token 费用（多一次 LLM 调用来总结检索到的页面）。
+
+如果激活的供应商是本地 `llama.cpp` 服务器，除非该后端自己暴露了此工具，否则 Web Search 不可用。
+
+## 📚 另见
+
+- [OpenRouter 的 Claude Desktop 指南](https://openrouter.ai/docs/cookbook/coding-agents/claude-desktop-integration)：本教程中的部分图片取自 OpenRouter。
+- [LiteLLM 的 Claude Desktop 指南](https://docs.litellm.ai/docs/tutorials/claude_desktop_cowork)

@@ -1,0 +1,35 @@
+---
+title: Google (Gemini)
+description: 使用 AI Studio API 密钥添加 Google Gemini 模型。
+---
+
+# Google (Gemini)
+
+[[官方网站]](https://aistudio.google.com/)
+
+Gemini 模型可以通过 API 密钥认证添加。这里指的是 Gemini Developer API，不是 Gemini 订阅，也不是区域性的 Vertex AI 部署。
+
+在 **供应商** 标签页中，点击 <kbd>⟳ Fetch Providers</kbd>，安装 **Google Gemini API**。然后选择它，并在 **认证** 下填入来自 [Google AI Studio](https://aistudio.google.com/app/apikey) 的密钥。
+
+在 **模型** 区域点击 <kbd>Fetch Models</kbd>，添加你需要的模型。如果无法自动发现模型，请手动输入 AI Studio 中的模型 ID。
+
+## 可选的 OpenAI 兼容性
+
+Google 还在一个独立的命名空间下支持 OpenAI Chat Completions。若要与 Gemini 一起启用：
+
+- 在 **API 格式** 下勾选 **OpenAI**。
+- 展开 **高级请求**，将 **按格式 URL** 中的 OpenAI 条目设置为 `https://generativelanguage.googleapis.com`。
+- 将其按格式请求路径设置为 `/v1beta/openai/chat/completions`。
+
+不要勾选 **OpenAI Responses** 或 **Anthropic**：现有兼容性报告并未记录 Gemini Developer API 的这两类端点。Google 的 Interactions API 与 Tresor 原生的 Gemini `generateContent` 集成是两回事。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 Gemini 模型了。
+
+## Gemini 订阅接入：暂无计划
+
+Google AI Pro/Ultra 订阅额度与公开的 Gemini API 用量是分开的。
+由于 [Google 的限制](https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/tos-privacy.md)，其明确禁止通过该认证路径进行第三方访问，并警告可能导致账号被封禁或终止。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

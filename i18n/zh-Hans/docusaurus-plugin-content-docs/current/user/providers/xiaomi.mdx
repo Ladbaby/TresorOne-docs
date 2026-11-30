@@ -1,0 +1,34 @@
+---
+title: Xiaomi (MiMo)
+description: 使用 API 密钥添加小米 MiMo 模型。
+---
+
+# Xiaomi (MiMo)
+
+[[官方网站]](https://platform.xiaomimimo.com/)
+
+MiMo 模型可以通过 [token 套餐订阅](https://platform.xiaomimimo.com/token-plan)添加，也可以通过[按量付费 API](https://mimo.mi.com/docs/en-US/price/pay-as-you-go)添加。
+两者分开计费，普通用户大概率使用的是 token 套餐订阅。
+
+按量付费 API 密钥与 Token Plan 订阅密钥是分开的。
+
+> WARNING: 截至 2026.10.31，小米 MiMo 的缓存命中率不稳定，部分随机请求的命中率会异常偏低。该问题更可能出在小米一侧，而不是 Tresor。
+
+在 **供应商** 标签页中，点击 <kbd>⟳ Fetch Providers</kbd>，按你购买的类型安装对应条目：
+
+| 条目 | 端点 |
+|---|---|
+| **Xiaomi MiMo API** | `https://api.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (China)** | `https://token-plan-cn.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (Singapore)** | `https://token-plan-sgp.xiaomimimo.com` |
+| **Xiaomi MiMo token plan (Europe)** | `https://token-plan-ams.xiaomimimo.com` |
+
+然后选择它，并填入来自 [MiMo 开放平台](https://platform.xiaomimimo.com/) 的密钥。配置模板已设置好 Anthropic 子路径。
+
+在 **模型** 区域点击 <kbd>Fetch Models</kbd>，添加你需要的模型。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 MiMo 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

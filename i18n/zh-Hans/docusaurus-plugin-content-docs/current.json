@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "当前版本",
+    "description": "The label for version current"
+  },
+  "sidebar.userSidebar.category.Getting Started": {
+    "message": "快速开始",
+    "description": "The label for category 'Getting Started' in sidebar 'userSidebar'"
+  },
+  "sidebar.userSidebar.category.Add LLMs": {
+    "message": "添加大模型",
+    "description": "The label for category 'Add LLMs' in sidebar 'userSidebar'"
+  },
+  "sidebar.userSidebar.category.Configure LLM Apps": {
+    "message": "配置 LLM 应用",
+    "description": "The label for category 'Configure LLM Apps' in sidebar 'userSidebar'"
+  },
+  "sidebar.userSidebar.category.Reference": {
+    "message": "功能参考",
+    "description": "The label for category 'Reference' in sidebar 'userSidebar'"
+  },
+  "sidebar.userSidebar.doc.Dashboard": {
+    "message": "仪表盘",
+    "description": "The label for the doc item 'Dashboard' in sidebar 'userSidebar', linking to the doc user/reference/stats"
+  },
+  "sidebar.userSidebar.doc.Providers": {
+    "message": "供应商",
+    "description": "The label for the doc item 'Providers' in sidebar 'userSidebar', linking to the doc user/reference/downstreams"
+  }
+}

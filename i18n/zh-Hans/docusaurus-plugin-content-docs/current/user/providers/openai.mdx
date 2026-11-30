@@ -1,0 +1,55 @@
+---
+title: OpenAI (GPT)
+description: 连接 ChatGPT 订阅或添加 OpenAI API 模型。
+---
+
+# OpenAI (GPT)
+
+[[官方网站]](https://platform.openai.com/)
+
+你可以通过 ChatGPT 订阅连接 GPT 模型，也可以通过按量付费 API 连接。
+两者分开计费，普通用户大概率使用的是 ChatGPT 订阅。
+
+## ChatGPT 订阅
+
+需要使用具备 Codex 权限的 ChatGPT 账号。
+
+> WARNING: 兼容性并不保证供应商授权或账号安全。使用风险自负。
+
+### 1. 安装供应商
+
+目录中该供应商名为 **OpenAI ChatGPT subscription**。安装时会同时安装
+`codex` 插件，用于复现参考 Codex 客户端的请求指纹——请求体整形、关联请求头，以及
+后端要求的版本固定身份信息。
+
+1. 打开 **供应商**，点击 <kbd>⟳ Fetch Providers</kbd>。
+2. 安装 **OpenAI ChatGPT subscription**。由于它会绑定一个插件——插件是可执行代码，不只是配置——安装时会请求你的确认。
+3. 保留其配置好的登录流程。你无需修改端点、格式或请求路径。
+
+### 2. 连接
+
+1. 打开 **供应商**，在供应商列表中选择 **ChatGPT subscription**。
+2. 点击 OAuth 区域的 **Connect**。设备登录流程会显示一个验证 URL 和一个代码。
+3. 在浏览器中打开显示的 URL，登录你的 ChatGPT 账号并输入显示的代码，完成所有审批提示。
+4. 回到 TresorOne，等待 Connect 按钮下方显示 **Connected**。
+5. 在 **模型** 区域点击 **Fetch Models**，然后在需要的模型旁点击 **Add**。如果无法自动发现模型，点击 **＋ Add Model** 并输入可用的 Codex 模型 ID。
+
+若要断开连接，点击 **Connect** 旁的 **Disconnect** 并确认。
+
+:::info 为什么必须使用该插件
+Codex 后端会拒绝看起来不是来自参考客户端的请求——包括压缩的请求体和版本固定的身份信息。这些整形逻辑都在 `codex` 插件中实现，因此手动添加供应商而不带该插件，会产生看似账号问题的认证失败。
+:::
+
+## 按量付费 API
+
+如果选择按量付费而不是 ChatGPT 订阅，请按以下步骤操作。
+
+1. 在 **供应商** 中，点击 <kbd>⟳ Fetch Providers</kbd>，安装 **OpenAI ChatGPT API**。
+2. 在列表中选择它，然后在 **认证** 下填入来自 [OpenAI API Keys](https://platform.openai.com/api-keys) 的密钥。
+3. 在 **模型** 区域点击 <kbd>Fetch Models</kbd>，然后在每个需要的模型旁点击 <kbd>+ Add</kbd>。
+
+完成！访问你的 Tresor 网关的客户端现在可以使用已配置的 GPT 模型了。
+
+## 下一步
+
+- [配置你的 LLM 应用](/docs/user/llm-apps/claude-code)

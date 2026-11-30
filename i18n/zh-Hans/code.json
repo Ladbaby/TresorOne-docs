@@ -1,0 +1,614 @@
+{
+  "theme.ErrorPageContent.title": {
+    "message": "页面已崩溃。",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "回到顶部",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "历史博文",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "历史博文",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "博文列表分页导航",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "较新的博文",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "较旧的博文",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "博文分页导航",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "较新一篇",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "较旧一篇",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "查看所有标签",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "system mode",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "浅色模式",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "暗黑模式",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "切换浅色/暗黑模式（当前为{mode}）",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "页面路径",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "文件选项卡",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "上一页",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "下一页",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count} 篇文档带有标签",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged}「{tagName}」",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "版本：{versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版尚未发行的文档。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版的文档，现已不再积极维护。",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新的文档请参阅 {latestVersionLink} ({versionLabel})。",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新版本",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "编辑此页",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}的直接链接",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "于 {date} ",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "由 {user} ",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "最后{byUser}{atDate}更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.NotFound.title": {
+    "message": "找不到页面",
+    "description": "The title of the 404 page"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "选择版本",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "标签：",
+    "description": "The label alongside a tag list"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "关闭",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.admonition.caution": {
+    "message": "警告",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危险",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "信息",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "备注",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "提示",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "注意",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近博文导航",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "展开侧边栏分类 '{label}'",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "折叠侧边栏分类 '{label}'",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(opens in new tab)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "主导航",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "我们找不到您要找的页面。",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "选择语言",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "本页总览",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "阅读需 {readingTime} 分钟",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.post.readMore": {
+    "message": "阅读更多",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "阅读 {title} 的全文",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "复制",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "复制成功",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "复制代码到剪贴板",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "切换自动换行",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "主页面",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "文档侧边栏",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "关闭导航栏",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← 回到主菜单",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "切换导航栏",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Expand the dropdown",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Collapse the dropdown",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} 篇博文",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} 含有标签「{tagName}」",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "作者",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "查看所有作者",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "该作者尚未撰写任何文章。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "未列出页",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "此页面未列出。搜索引擎不会对其索引，只有拥有直接链接的用户才能访问。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "草稿页",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "此页面是草稿，仅在开发环境中可见，不会包含在正式版本中。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} 个项目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "重试",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "跳到主要内容",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "标签",
+    "description": "The title of the tag list page"
+  },
+  "home.pill.desktop": {
+    "message": "Windows · macOS · Linux"
+  },
+  "home.pill.mobile": {
+    "message": "iOS · Android"
+  },
+  "home.pill.switch": {
+    "message": "一键切换"
+  },
+  "home.pill.gateways": {
+    "message": "本地与远程网关"
+  },
+  "home.pill.tray": {
+    "message": "系统托盘"
+  },
+  "home.stat.tap.value": {
+    "message": "1 次点击"
+  },
+  "home.stat.tap.label": {
+    "message": "即可为任意 agent 或应用热切换模型"
+  },
+  "home.stat.platforms.value": {
+    "message": "5 个平台"
+  },
+  "home.stat.platforms.label": {
+    "message": "Windows · macOS · Linux · iOS · Android"
+  },
+  "home.stat.providers.value": {
+    "message": "45+ 供应商"
+  },
+  "home.stat.providers.label": {
+    "message": "收录在官方供应商目录中"
+  },
+  "home.stat.plugins.value": {
+    "message": "8+ 插件"
+  },
+  "home.stat.plugins.label": {
+    "message": "官方插件库中开箱可用"
+  },
+  "home.feature.switch.title": {
+    "message": "热切换模型"
+  },
+  "home.feature.switch.body": {
+    "message": "一次点击即可更换所有应用背后的模型。无需重启，无需改配置。"
+  },
+  "home.feature.install.title": {
+    "message": "一键搭好网关"
+  },
+  "home.feature.install.body": {
+    "message": "在本机搭起一个私有网关，并自动连接。"
+  },
+  "home.feature.devices.title": {
+    "message": "每台设备，同一个网关"
+  },
+  "home.feature.devices.body": {
+    "message": "手机和电脑连到同一个网关——供应商、别名和余额始终同步。"
+  },
+  "home.feature.providers.title": {
+    "message": "支持任意 LLM 供应商"
+  },
+  "home.feature.providers.body": {
+    "message": "一键安装供应商。登录你自己的 ChatGPT 或 Grok 账号，直接使用其订阅。"
+  },
+  "home.feature.balance.title": {
+    "message": "余额与用量窗口"
+  },
+  "home.feature.balance.body": {
+    "message": "在额度耗尽之前，先看清每个账号还剩多少。"
+  },
+  "home.feature.flow.title": {
+    "message": "Token 流动仪表盘"
+  },
+  "home.feature.flow.body": {
+    "message": "观察 token 从应用流向模型，任意时间范围的图表与排行榜一目了然。"
+  },
+  "home.feature.inspect.title": {
+    "message": "实时流量检查器"
+  },
+  "home.feature.inspect.body": {
+    "message": "流式查看日志，打开任意请求即可读到应用发出的原始 payload。"
+  },
+  "home.feature.rules.title": {
+    "message": "规则与插件"
+  },
+  "home.feature.rules.body": {
+    "message": "用可安装的插件改写请求与响应——热加载，无需重启。"
+  },
+  "home.feature.themes.title": {
+    "message": "主题与舒适度"
+  },
+  "home.feature.themes.body": {
+    "message": "浅色、深色、纯黑。配色选择器、字号、触感反馈、启动选项。"
+  },
+  "home.step.install.title": {
+    "message": "安装 TresorOne"
+  },
+  "home.step.install.body": {
+    "message": "下载对应平台的构建包——桌面安装程序或手机 APK。"
+  },
+  "home.step.gateway.title": {
+    "message": "启动你的网关"
+  },
+  "home.step.gateway.body": {
+    "message": "一键在本机搭建私有网关——也可以连接你已在服务器上运行的那个。"
+  },
+  "home.step.providers.title": {
+    "message": "添加供应商"
+  },
+  "home.step.providers.body": {
+    "message": "从目录安装，或手动填写主机、密钥和 API 格式。“获取模型”会自动发现模型列表。"
+  },
+  "home.step.aliases.title": {
+    "message": "定义别名"
+  },
+  "home.step.aliases.body": {
+    "message": "把应用发出的模型名映射到任意后端模型——精确匹配或正则，单个或分组。"
+  },
+  "home.step.apps.title": {
+    "message": "指向你的应用"
+  },
+  "home.step.apps.body": {
+    "message": "在 Claude Code、Codex、OpenCode 等应用中改一次基础地址。它们的配置从此不必再动。"
+  },
+  "home.step.tune.title": {
+    "message": "切换、观察、调优"
+  },
+  "home.step.tune.body": {
+    "message": "实时热切换后端，观察 token 流动，检查 payload，查看余额——全部在一个窗口里完成。"
+  },
+  "home.providers.group.official": {
+    "message": "厂商官方 API"
+  },
+  "home.providers.group.gateways": {
+    "message": "网关、中转与兼容端点"
+  },
+  "home.providers.group.selfHosted": {
+    "message": "自托管运行时"
+  },
+  "home.platform.windows.note": {
+    "message": "安装包与免安装版"
+  },
+  "home.platform.macos.note": {
+    "message": "通用构建"
+  },
+  "home.platform.linux.note": {
+    "message": "AppImage 与 deb"
+  },
+  "home.platform.ios.note": {
+    "message": "iPhone 与 iPad"
+  },
+  "home.platform.android.note": {
+    "message": "APK，手机与平板"
+  },
+  "home.copy.copied": {
+    "message": "已复制"
+  },
+  "home.meta.title": {
+    "message": "每个模型。每个应用。一键即达。"
+  },
+  "home.hero.title.before": {
+    "message": "每个模型。每个应用。"
+  },
+  "home.hero.title.highlight": {
+    "message": "一键即达。"
+  },
+  "home.hero.subtitle": {
+    "message": "TresorOne 是你的个人 LLM 网关，在每台设备上都有原生应用。你的应用与它对话，它把每个请求路由到你选定的供应商和模型——切换即时生效，还能观察 token 流动、盯住账户余额。"
+  },
+  "home.hero.getStarted": {
+    "message": "开始使用"
+  },
+  "home.hero.star": {
+    "message": "在 GitHub 上加星"
+  },
+  "home.graph.caption": {
+    "message": "这就是 TresorOne 做的事：每台设备上的每个应用都把请求发到同一个地方，TresorOne 再把它们路由到你选定的供应商和模型——途中自动转换 API 格式。把鼠标悬停在任意节点上，就能追踪它的走向。"
+  },
+  "home.demo.eyebrow": {
+    "message": "试一试"
+  },
+  "home.demo.title": {
+    "message": "切换模型真的只需一次点击"
+  },
+  "home.demo.sub": {
+    "message": "这是“别名”页面的实时演示。你的应用仍然请求 claude-sonnet——点击一张卡片，看这个请求落到别处。"
+  },
+  "home.demo.hint": {
+    "message": "不重启应用，不改配置——下一个请求就发往新的后端。"
+  },
+  "home.features.eyebrow": {
+    "message": "能力"
+  },
+  "home.features.title": {
+    "message": "运行自己的 LLM 网关所需的一切"
+  },
+  "home.features.sub": {
+    "message": "路由、账号、可观测性与自定义——一个应用，任意屏幕。"
+  },
+  "home.workflow.eyebrow": {
+    "message": "工作流"
+  },
+  "home.workflow.title": {
+    "message": "从安装到热切换，只要六步"
+  },
+  "home.workflow.sub": {
+    "message": "全程不需要终端。你唯一要改的文件，是应用的基础地址——而且只改一次。"
+  },
+  "home.workflow.pathTitle": {
+    "message": "路径"
+  },
+  "home.workflow.pathSub": {
+    "message": "每一步都是应用里的一个页面，桌面和手机上完全一致。"
+  },
+  "home.workflow.endpointTitle": {
+    "message": "一个端点，服务所有应用"
+  },
+  "home.workflow.endpointSub": {
+    "message": "你的应用保留原来的模型名和配置。TresorOne 会直接告诉你该填哪个端点，然后把端点背后的一切处理好。"
+  },
+  "home.workflow.copyEndpoint": {
+    "message": "复制端点示例"
+  },
+  "home.workflow.gatewayTitle": {
+    "message": "你的网关，你做主"
+  },
+  "home.workflow.gatewaySub": {
+    "message": "在这台机器上运行私有网关，或者连接到任何位置——家用服务器、VPS、同事的机器。每台设备共享同一套供应商、别名和余额。随意切换，已保存的连接和主题都会跟着走。"
+  },
+  "home.workflow.connectionModes": {
+    "message": "连接模式"
+  },
+  "home.workflow.settingsCore": {
+    "message": "设置与网关核心"
+  },
+  "home.workflow.dashboardTour": {
+    "message": "仪表盘导览"
+  },
+  "home.coverage.eyebrow": {
+    "message": "覆盖范围"
+  },
+  "home.coverage.title": {
+    "message": "供应商与应用，都已接好"
+  },
+  "home.coverage.sub": {
+    "message": "为每个主流厂商和每个流行编程 agent 准备的分步指南——专为 TresorOne 编写，无需绕道命令行。"
+  },
+  "home.coverage.addLlms": {
+    "message": "添加大模型"
+  },
+  "home.coverage.providerCount": {
+    "message": "{count} 个供应商"
+  },
+  "home.coverage.providersSub": {
+    "message": "完整的内置目录——任意条目一键安装。高亮的条目配有分步指南，涵盖密钥、编码套餐端点与 OAuth 登录。"
+  },
+  "home.coverage.configureApps": {
+    "message": "配置 LLM 应用"
+  },
+  "home.coverage.appCount": {
+    "message": "{count} 篇指南"
+  },
+  "home.coverage.appsSub": {
+    "message": "保留客户端体验，只替换底下的模型——改一次基础地址，之后在 TresorOne 里随时热切换。"
+  },
+  "home.platforms.eyebrow": {
+    "message": "无处不在"
+  },
+  "home.platforms.title": {
+    "message": "一套代码，五个平台"
+  },
+  "home.platforms.sub": {
+    "message": "宽屏上是主从式工作区，手机上聚焦底部导航——两种形态，功能相同。"
+  },
+  "home.cta.title": {
+    "message": "你的模型。你的密钥。你的规则。"
+  },
+  "home.cta.sub": {
+    "message": "安装 TresorOne，启动网关，把应用指向同一个端点。从此以后，切换模型只需一次点击——就在你手上这块屏幕上。"
+  },
+  "home.cta.install": {
+    "message": "阅读安装指南"
+  },
+  "home.cta.howItWorks": {
+    "message": "工作原理"
+  }
+}

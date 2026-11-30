@@ -1,0 +1,72 @@
+---
+title: 关于
+description: 版本、构建信息与链接
+---
+
+# ℹ️ 关于
+
+**关于**页面展示当前运行应用的版本、底层技术栈，以及 TresorOne 依赖的开源项目（和上游 Tresor 项目）的链接。
+
+## 🪟 布局
+
+一个可滚动列表，包含以下卡片（从上到下）：
+
+### 🟡 品牌头部
+
+- 🟡 应用 logo
+- 🟡 强调色显示的 **Tresor One** 标题
+- 🏷️ 副标题："LLM Gateway Admin"
+
+### 🖧 已连接的守护进程
+
+一张描述当前会话所连接网关的卡片：
+
+| 标签 | 内容 |
+|---|---|
+| 🌐 **端点** | 你连接的网关 URL |
+| 🔖 **守护进程版本** | 网关报告的版本号 |
+| 🛠️ **守护进程构建时间** | 该二进制的构建时间 |
+| 🔌 **供应商方言** | 网关支持的线级适配器（如有上报） |
+
+未连接任何网关时，卡片显示 "No daemon connected"。
+
+### 🛠️ 构建信息
+
+一张标签/数值对照卡片：
+
+| 标签 | 示例 |
+|---|---|
+| 🔖 **版本** | `1.0.0+1` |
+| 🦋 **Flutter SDK** | `3.27.1` |
+| 📚 **状态管理** | `^2.5.0` |
+| 🛣️ **路由** | `^14.2.0` |
+| 🎨 **Material Design** | `M3` |
+
+版本字符串同时以 Material 徽章形式显示在 logo 附近，一眼可见。
+
+### 🔗 链接
+
+第二张卡片有两个按钮（均在默认浏览器中打开）：
+
+| 按钮 | URL |
+|---|---|
+| 🐙 **Tresor on GitHub** | `https://github.com/ladbaby/Tresor` |
+| 🐙 **TresorOne on GitHub** | `https://github.com/ladbaby/TresorOne` |
+
+### 📜 许可证页脚
+
+> Built with Flutter. TresorOne is licensed under MIT.
+
+完整的 MIT 许可证文本也打包在应用内，在某些平台上可通过关于页面页脚的链接访问。
+
+## 🆘 获取帮助
+
+- 🐛 **错误报告**——在 [TresorOne 的 GitHub Issues](https://github.com/ladbaby/TresorOne/issues) 提交 issue
+- 💬 **讨论**——项目的 GitHub Discussions 标签页
+- 🪪 **网关侧的 bug**——请到 [Tresor 的 GitHub](https://github.com/ladbaby/Tresor/issues) 提交 issue
+
+## 🔗 相关
+
+- 📚 [简介](../getting-started/intro.mdx)——TresorOne 是什么、适合谁
+- ⚙️ [设置](settings.mdx)——应用 + 网关配置
+- 🪟 [连接模式](../getting-started/connection-modes.mdx)——如何让 TresorOne 指向一个 Tresor 网关
